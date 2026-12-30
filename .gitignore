@@ -1,0 +1,38 @@
+# Android Studio, Gradle and generated packages
+.gradle/
+.idea/
+.kotlin/
+*.iml
+**/build/
+**/.cxx/
+local.properties
+captures/
+artifacts/
+*.apk
+*.aab
+*.apks
+*.idsig
+*.hprof
+*.log
+__pycache__/
+
+# Local signing material and credentials
+.env
+.env.*
+*.keystore
+*.jks
+*.key
+*.p12
+*.pem
+keystore.properties
+signing.properties
+secrets.properties
+google-services.json
+
+# Workstation-only files
+.DS_Store
+Thumbs.db
+.claude/
+.opencode/
+/DESIGN.md
+/founder/
