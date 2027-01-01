@@ -13,6 +13,7 @@ import android.text.InputType
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
+import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
 import android.view.WindowManager
 import android.widget.Chronometer
 import android.widget.EditText
@@ -233,6 +234,12 @@ class MainActivity : QuotaActivity() {
                 isCountDown = true
                 typeface = Typeface.MONOSPACE
                 setTextColor(ink)
+                includeFontPadding = false
+                gravity = Gravity.CENTER
+                textAlignment = View.TEXT_ALIGNMENT_CENTER
+                layoutParams = LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply {
+                    topMargin = dp(2)
+                }
                 setOnChronometerTickListener {
                     if (it.base <= SystemClock.elapsedRealtime()) {
                         it.stop()
@@ -241,8 +248,14 @@ class MainActivity : QuotaActivity() {
                 }
                 start()
             })
-        } else addView(label(value.resetText, 14, ink))
-        if (at != null) addView(label(stamp(at), 13).apply { gravity = Gravity.CENTER })
+        } else addView(label(value.resetText, 14, ink).apply {
+            gravity = Gravity.CENTER
+            layoutParams = LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT)
+        })
+        if (at != null) addView(label(stamp(at), 13).apply {
+            gravity = Gravity.CENTER
+            layoutParams = LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT)
+        })
     }
 
     private fun manage(account: Account) {
