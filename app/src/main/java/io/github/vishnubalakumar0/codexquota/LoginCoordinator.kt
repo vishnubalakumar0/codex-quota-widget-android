@@ -1,8 +1,12 @@
 package io.github.vishnubalakumar0.codexquota
 
+import java.io.IOException
+import java.net.BindException
+import java.net.SocketTimeoutException
 import java.util.concurrent.Executors
 import java.util.concurrent.ScheduledExecutorService
 import java.util.concurrent.TimeUnit
+import javax.net.ssl.SSLException
 
 /** One user-initiated attempt at a time. A cancelled attempt cannot install a late result. */
 internal class LoginCoordinator(
@@ -44,7 +48,17 @@ internal class LoginCoordinator(
                     it.awaitLogin()
                 }
             }
-            finish(id, result.getOrNull(), "Sign-in interrupted. Try again or use a device code.")
+            val failure = when (val error = result.exceptionOrNull()) {
+                null -> null
+                is BrowserLogin.Denied -> "Browser sign-in was not approved."
+                is CodexHttp.HttpException -> "OpenAI could not finish browser sign-in (HTTP ${error.status}). Start a new sign-in."
+                is BindException -> "The browser callback could not start. Close any other Codex sign-in attempt and try again."
+                is SocketTimeoutException -> "Browser sign-in timed out. Start a new sign-in."
+                is SSLException -> "The secure connection to OpenAI failed. Check your connection and try again."
+                is IOException -> "Browser sign-in connection interrupted (${error::class.simpleName}: ${error.message ?: "no details"})."
+                else -> "The tracker could not finish browser sign-in. Start a new sign-in."
+            }
+            finish(id, result.getOrNull(), failure)
         }
     }
 

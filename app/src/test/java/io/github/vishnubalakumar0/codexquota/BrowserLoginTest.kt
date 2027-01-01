@@ -113,4 +113,21 @@ class BrowserLoginTest {
             assertEquals(listOf(account), store.state.accounts)
         } finally { worker.shutdownNow() }
     }
+
+    @Test fun browserDenialReportsTheReasonAndLeavesExistingAccountsAlone() {
+        val worker = Executors.newSingleThreadScheduledExecutor()
+        val existing = AccountState(listOf(account()))
+        val store = MemoryStore(existing)
+        val coordinator = LoginCoordinator(store, {}, worker = worker)
+        val address = java.util.concurrent.CompletableFuture<String>()
+        try {
+            coordinator.startBrowser { address.complete(it) }
+            val params = parameters(address.get(3, TimeUnit.SECONDS))
+            request(URI(params.getValue("redirect_uri")), "state=${params.getValue("state")}&error=access_denied")
+            worker.submit {}.get(3, TimeUnit.SECONDS)
+            assertFalse(coordinator.browserActive)
+            assertEquals("Browser sign-in was not approved.", coordinator.message)
+            assertEquals(existing, store.state)
+        } finally { worker.shutdownNow() }
+    }
 }

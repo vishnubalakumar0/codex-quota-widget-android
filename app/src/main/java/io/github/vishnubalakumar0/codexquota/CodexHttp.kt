@@ -4,7 +4,7 @@ import java.net.URL
 import java.net.URLEncoder
 import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
-import javax.net.ssl.HttpsURLConnection
+import java.net.HttpURLConnection
 import org.json.JSONObject
 
 internal object CodexHttp {
@@ -40,24 +40,24 @@ internal object CodexHttp {
         return execute(request, data.toByteArray())
     }
 
-    private fun open(endpoint: String) = (URL(endpoint).openConnection() as HttpsURLConnection).apply {
-        useCaches = false
+    private fun open(endpoint: String) = (URL(endpoint).openConnection() as HttpURLConnection).apply {
+        connectTimeout = 12_000
+        readTimeout = 18_000
         instanceFollowRedirects = false
-        setRequestProperty("Accept", "application/json")
-        setRequestProperty("User-Agent", "CodexQuotaAndroid/2.0")
-        connectTimeout = 10_000
-        readTimeout = 20_000
+        setRequestProperty("User-Agent", "codex-quota-widget/1.0")
     }
 
-    private fun execute(request: HttpsURLConnection, payload: ByteArray? = null): JSONObject = try {
+    private fun execute(request: HttpURLConnection, payload: ByteArray? = null): JSONObject = try {
         if (payload != null) {
             request.doOutput = true
-            request.setFixedLengthStreamingMode(payload.size)
+            request.setRequestProperty("Content-Type", "application/x-www-form-urlencoded")
             request.outputStream.use { it.write(payload) }
         }
         val code = request.responseCode
+        val stream = if (code in 200..299) request.inputStream else request.errorStream
+        val body = stream?.bufferedReader(Charsets.UTF_8)?.use { it.readText() }.orEmpty()
         if (code !in 200..299) throw HttpException(code, retryAfter(request.getHeaderField("Retry-After")))
-        request.inputStream.bufferedReader(Charsets.UTF_8).use { JSONObject(it.readText()) }
+        JSONObject(body)
     } finally {
         request.disconnect()
     }
