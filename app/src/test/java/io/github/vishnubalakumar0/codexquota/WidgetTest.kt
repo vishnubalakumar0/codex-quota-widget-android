@@ -59,17 +59,27 @@ class WidgetTest {
         val density = context.resources.displayMetrics.density
         val width = (180 * density).toInt()
         val height = (164 * density).toInt()
-        val widget = MonitorQuotaWidget.build(context, emptyList(), 164, width = 180)
-            .apply(context, FrameLayout(context))
+        val settings = PollingSettings(context)
+        settings.intervalSeconds = 300
+        val widget = try {
+            MonitorQuotaWidget.build(context, listOf(account("1", now), account("2", now)), 164, width = 180)
+                .apply(context, FrameLayout(context))
+        } finally {
+            settings.intervalSeconds = 0
+        }
         widget.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
             View.MeasureSpec.makeMeasureSpec(height, View.MeasureSpec.EXACTLY))
         widget.layout(0, 0, width, height)
         val buttons = listOf(R.id.monitor_style, R.id.monitor_auto, R.id.monitor_settings, R.id.monitor_refresh)
             .map { widget.findViewById<View>(it) }
-        for ((left, right) in buttons.zipWithNext()) {
-            assertTrue("Expected a gap between adjacent buttons", right.left - left.right >= (6 * density).toInt())
+        for ((index, pair) in buttons.zipWithNext().withIndex()) {
+            val (left, right) = pair
+            val gap = if (index == 0) 10 else 12
+            assertTrue("Expected at least ${gap}dp between buttons", right.left - left.right >= (gap * density).toInt())
         }
-        assertTrue(buttons.last().right <= width)
+        assertTrue(buttons.last().right <= width - (8 * density).toInt())
+        assertEquals("Auto\n300s", widget.findViewById<TextView>(R.id.monitor_auto).text.toString())
+        assertTrue(widget.findViewById<TextView>(R.id.monitor_stamp).text.toString().endsWith("+1"))
         assertFalse("Widget background must not open the dashboard", widget.performClick())
     }
 }

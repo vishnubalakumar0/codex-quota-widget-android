@@ -115,8 +115,8 @@ internal object MonitorQuotaWidget {
             "Open Codex Usage Tracker. Additional accounts: $extra." else "Open Codex Usage Tracker")
         val shortTitle = width < 218 * fontScale
         val tinyTitle = width < 200 * fontScale
+        views.setViewVisibility(R.id.monitor_title, if (tinyTitle) View.INVISIBLE else View.VISIBLE)
         views.setTextViewText(R.id.monitor_title, when {
-            tinyTitle -> if (extra > 0) "+$extra" else "›"
             shortTitle -> if (extra > 0) "+$extra ↓" else "Left"
             extra > 0 -> "Left +$extra ↓"
             else -> "Quota left"
@@ -133,8 +133,14 @@ internal object MonitorQuotaWidget {
         val oldest = displayed.minOfOrNull { it.fetchedAt } ?: 0
         val stamp = if (oldest > 0) timeOnly(oldest) else "never"
         val compactStats = width < 220 * fontScale
-        views.setTextViewText(R.id.monitor_stamp, if (compactStats) stamp else "Sync: $stamp")
-        views.setContentDescription(R.id.monitor_stamp, "Last successful quota refresh: $stamp")
+        val syncText = when {
+            tinyTitle && extra > 0 -> "$stamp +$extra"
+            compactStats -> stamp
+            else -> "Sync: $stamp"
+        }
+        views.setTextViewText(R.id.monitor_stamp, syncText)
+        val moreAccounts = if (tinyTitle && extra > 0) ". Additional accounts: $extra" else ""
+        views.setContentDescription(R.id.monitor_stamp, "Last successful quota refresh: $stamp$moreAccounts")
         val ram = device.ramUsed?.let { "$it%" } ?: "—"
         val storage = device.storageUsed?.let { "$it%" } ?: "—"
         val storageLabel = if (compactStats) "Disk" else "Storage"

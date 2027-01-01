@@ -66,8 +66,10 @@ class DeviceAcceptanceTest {
             widget.layout(0, 0, widget.measuredWidth, widget.measuredHeight)
             val buttons = listOf(R.id.monitor_style, R.id.monitor_auto, R.id.monitor_settings, R.id.monitor_refresh)
                 .map { widget.findViewById<View>(it) }
-            for ((left, right) in buttons.zipWithNext()) {
-                assertTrue(right.left - left.right >= (6 * density).toInt())
+            for ((index, pair) in buttons.zipWithNext().withIndex()) {
+                val (left, right) = pair
+                val gap = if (index == 0) 10 else 12
+                assertTrue(right.left - left.right >= (gap * density).toInt())
             }
             assertFalse(widget.performClick())
         }
