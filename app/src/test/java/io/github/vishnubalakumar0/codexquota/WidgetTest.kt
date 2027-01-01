@@ -54,4 +54,22 @@ class WidgetTest {
         assertNull(DeviceUsage.usedPercent(0, 0))
         assertEquals(0, DeviceUsage.usedPercent(100, 120))
     }
+
+    @Test fun narrowHeaderLeavesNonClickableGapsBetweenControls() {
+        val density = context.resources.displayMetrics.density
+        val width = (180 * density).toInt()
+        val height = (164 * density).toInt()
+        val widget = MonitorQuotaWidget.build(context, emptyList(), 164, width = 180)
+            .apply(context, FrameLayout(context))
+        widget.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
+            View.MeasureSpec.makeMeasureSpec(height, View.MeasureSpec.EXACTLY))
+        widget.layout(0, 0, width, height)
+        val buttons = listOf(R.id.monitor_style, R.id.monitor_auto, R.id.monitor_settings, R.id.monitor_refresh)
+            .map { widget.findViewById<View>(it) }
+        for ((left, right) in buttons.zipWithNext()) {
+            assertTrue("Expected a gap between adjacent buttons", right.left - left.right >= (6 * density).toInt())
+        }
+        assertTrue(buttons.last().right <= width)
+        assertFalse("Widget background must not open the dashboard", widget.performClick())
+    }
 }

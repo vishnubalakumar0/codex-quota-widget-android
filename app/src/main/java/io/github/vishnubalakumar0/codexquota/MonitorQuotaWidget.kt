@@ -97,16 +97,25 @@ internal object MonitorQuotaWidget {
         views.setOnClickPendingIntent(R.id.monitor_refresh, PendingIntent.getBroadcast(context, 0,
             Intent(context, CodexQuotaWidgetProvider::class.java).setAction(CodexQuotaWidgetProvider.ACTION_REFRESH),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE))
-        views.setOnClickPendingIntent(R.id.monitor_root, PendingIntent.getActivity(context, 0,
+        val openDashboard = PendingIntent.getActivity(context, 0,
             Intent(context, MainActivity::class.java),
-            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE))
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+        // Clear the old root action even when a launcher reuses views from an earlier version.
+        views.setOnClickPendingIntent(R.id.monitor_root, null)
+        views.setOnClickPendingIntent(R.id.monitor_title, openDashboard)
+        views.setOnClickPendingIntent(R.id.monitor_stamp, openDashboard)
+        views.setOnClickPendingIntent(R.id.monitor_empty, openDashboard)
         views.setOnClickPendingIntent(R.id.monitor_settings, PendingIntent.getActivity(context, widgetId,
             Intent(context, WidgetSettingsActivity::class.java)
                 .putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, widgetId),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE))
         val extra = (accounts.size - capacity).coerceAtLeast(0)
+        views.setContentDescription(R.id.monitor_title, if (extra > 0)
+            "Open Codex Usage Tracker. Additional accounts: $extra." else "Open Codex Usage Tracker")
         val shortTitle = width < 218 * fontScale
+        val tinyTitle = width < 200 * fontScale
         views.setTextViewText(R.id.monitor_title, when {
+            tinyTitle -> if (extra > 0) "+$extra" else "›"
             shortTitle -> if (extra > 0) "+$extra ↓" else "Left"
             extra > 0 -> "Left +$extra ↓"
             else -> "Quota left"
@@ -143,6 +152,7 @@ internal object MonitorQuotaWidget {
         slots.forEachIndexed { index, slot ->
             val account = displayed.getOrNull(index)
             views.setViewVisibility(slot.root, if (account == null) View.GONE else View.VISIBLE)
+            views.setOnClickPendingIntent(slot.root, if (account == null) null else openDashboard)
             val large = largeArt[index]
             val small = smallArt[index]
             views.setViewVisibility(large,View.GONE)

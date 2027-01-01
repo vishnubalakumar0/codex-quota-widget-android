@@ -1,14 +1,17 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent" android:layout_height="36dp" android:gravity="center_vertical" android:baselineAligned="false">
     <ImageView android:id="@+id/monitor_style" style="@style/MonitorButton"
+        android:layout_marginEnd="6dp"
         android:scaleType="center" android:src="@drawable/quota_grid" android:contentDescription="@string/switch_layout"/>
     <TextView style="@style/MonitorName" android:id="@+id/monitor_title"
         android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:gravity="center_vertical"
         android:text="@string/app_name" />
     <TextView style="@style/MonitorName" android:id="@+id/monitor_auto" android:layout_width="wrap_content"
+        android:layout_marginEnd="6dp"
         android:layout_height="28dp" android:gravity="center" android:minWidth="34dp" android:maxLines="2"
         android:textSize="10sp" android:background="@drawable/monitor_panel" android:paddingHorizontal="5dp"/>
     <ImageView android:id="@+id/monitor_settings" style="@style/MonitorButton"
+        android:layout_marginEnd="6dp"
         android:scaleType="center" android:src="@drawable/monitor_settings"
         android:contentDescription="@string/widget_settings" />
     <ImageView android:id="@+id/monitor_refresh" style="@style/MonitorButton"

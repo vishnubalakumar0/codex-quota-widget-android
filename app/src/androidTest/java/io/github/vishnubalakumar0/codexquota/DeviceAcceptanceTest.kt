@@ -2,6 +2,7 @@ package io.github.vishnubalakumar0.codexquota
 
 import android.graphics.drawable.AdaptiveIconDrawable
 import android.os.Build
+import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
 import android.widget.TextView
@@ -52,6 +53,23 @@ class DeviceAcceptanceTest {
                 assertTrue(stats.text.contains("RAM 62%"))
                 assertTrue(stats.text.contains("48%"))
             }
+        }
+    }
+
+    @Test fun narrowWidgetHeaderKeepsVisibleControlsApart() {
+        instrumentation.runOnMainSync {
+            val widget = MonitorQuotaWidget.build(context, emptyList(), 164, width = 180)
+                .apply(context, FrameLayout(context))
+            val density = context.resources.displayMetrics.density
+            fun exact(dp: Int) = View.MeasureSpec.makeMeasureSpec((dp * density).toInt(), View.MeasureSpec.EXACTLY)
+            widget.measure(exact(180), exact(164))
+            widget.layout(0, 0, widget.measuredWidth, widget.measuredHeight)
+            val buttons = listOf(R.id.monitor_style, R.id.monitor_auto, R.id.monitor_settings, R.id.monitor_refresh)
+                .map { widget.findViewById<View>(it) }
+            for ((left, right) in buttons.zipWithNext()) {
+                assertTrue(right.left - left.right >= (6 * density).toInt())
+            }
+            assertFalse(widget.performClick())
         }
     }
 }

@@ -26,11 +26,21 @@ This is an unofficial app. Codex access and usage data depend on your plan and w
 ## Install and set up
 
 1. On **Android 8.0 or newer**, download the signed APK from the [latest GitHub release](https://github.com/vishnubalakumar0/codex-usage-tracker-android/releases/latest). Open it on your phone. If prompted, allow installation from the browser or file manager you used.
-2. Open **Codex Usage Tracker → Sign in with ChatGPT**, select your account and workspace in the browser, approve, and return to the app. The app also supports a device code and sign-in on a second phone you control.
+2. Open **Codex Usage Tracker → Sign in with ChatGPT**, select your account and workspace in the browser, approve, and return to the app. You can also [sign in with a browser on another device](#sign-in-using-another-device) or use [a device code](docs/guide.md#connect-an-account).
 3. Tap **Add account** for another workspace. Use **⋯ → Rename** to give the account a short label suitable for your home screen.
 4. Tap **Add widget**, or long-press the home screen and choose **Widgets → Codex Usage Tracker**. Tap the grid to switch styles, the sliders to choose settings, or **↻** to request new quota data.
 
 If you installed a debug build, Android may reject a signed release as an update. See [how to keep your saved logins](docs/build.md#updating-an-installation) before changing or removing an existing app.
+
+## Sign in using another device
+
+Use this if you're already signed in to ChatGPT in a browser on another phone or computer. You don't need to install the tracker on that device. The account will be added to the phone where you started.
+
+1. **On the phone with the widget:** open the tracker and choose **Sign in on another phone**. If you already have an account connected, start from **Add account**. Tap **Share browser sign-in link** and transfer the link privately to your other device.
+2. **In the other device's browser:** open the link, choose your ChatGPT account and workspace, and approve. The last address starts with `http://127.0.0.1:`. The browser may say the page couldn't load. That's expected: the address points back to the browser's own device. Copy the **entire address** from the address bar, including everything after the `?`.
+3. **Back on the phone with the widget:** return to the same sign-in attempt. Tap **Paste callback link**, paste the final address, then tap **Connect**. Complete this within **10 minutes** of starting the attempt, or start again with a new link.
+
+Use only devices you control. Treat both links as private, and don't post them in GitHub issues or send them to anyone else. If you can't copy the full address, try **Use a device code instead**.
 
 ## How refresh works
 

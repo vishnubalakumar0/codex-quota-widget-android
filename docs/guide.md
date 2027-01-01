@@ -24,7 +24,7 @@ These Android widget previews use invented accounts. Color follows your phone's 
 
 Use only accounts you control and follow your organization's sign-in policy. Start with **Sign in with ChatGPT** on the same phone. Check the account and workspace in the browser before approving. If the confirmation page stalls, return to the app. Restart the attempt if Android closed it.
 
-- **Another phone you control:** choose **Sign in on another phone → Share browser sign-in link**. Transfer the URL privately, approve on the second phone, and copy the full final address even if the local page fails to load. On the original phone tap **Paste callback link → Connect** within ten minutes. Never send that address to another person.
+- **Another device you control:** follow the [two-device browser sign-in steps](../README.md#sign-in-using-another-device).
 - **Device code:** select **Use a device code instead** and follow the verification instructions. Some organizations disable device login. Only approve a code you personally requested.
 - **Reconnect:** select **Add account** (or **Reconnect** at the five-account limit) and sign in to the same identity and workspace. This renews the existing entry.
 - **Remove:** use **⋯ → Remove** to delete an account's local credentials and snapshot. This leaves your ChatGPT account intact.
