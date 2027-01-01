@@ -174,7 +174,10 @@ class MainActivity : QuotaActivity() {
         val now = System.currentTimeMillis()
         val data = QuotaPresentation.card(account, now)
         addView(row().apply {
-            part(label(account.name, 18, ink, true))
+            part(label(account.name, 18, ink, true).apply {
+                maxLines = 1
+                ellipsize = android.text.TextUtils.TruncateAt.END
+            })
             addView(button("⋯") { manage(account) }.apply {
                 contentDescription = "Manage ${account.name}"
                 textSize = 22f
@@ -189,7 +192,10 @@ class MainActivity : QuotaActivity() {
             account.fetchedAt > 0 && data.stale -> "Stale · Refresh to check"
             else -> null
         }
-        addView(label(updated, 13))
+        addView(label(updated, 13).apply {
+            maxLines = 1
+            ellipsize = android.text.TextUtils.TruncateAt.END
+        })
         if (status != null) addView(label(status, 14, getColor(R.color.quota_warning)))
         if (data.windows.isEmpty()) {
             addView(label("Quota unavailable. Tap Refresh for a new reading."))
@@ -198,7 +204,9 @@ class MainActivity : QuotaActivity() {
         val main = data.windows.filter { it.label != "Month" }
         val stack = resources.configuration.screenWidthDp / resources.configuration.fontScale < 320
         if (stack) main.forEach { addView(metric(account, it, now)) }
-        else if (main.isNotEmpty()) addView(row().apply { main.forEach { part(metric(account, it, now)) } })
+        else if (main.isNotEmpty()) addView(row().apply {
+            main.forEachIndexed { index, value -> part(metric(account, value, now), if (index == 0) 0 else 6) }
+        })
         data.windows.find { it.label == "Month" }?.let { addView(metric(account, it, now)) }
         val details = label(data.windows.joinToString("\n\n") {
             "${it.label} · ${it.used}% used\n${it.forecastText}" + if (it.pace != null) "\n${it.paceText}" else ""
@@ -286,5 +294,5 @@ class MainActivity : QuotaActivity() {
     }
 
     private fun toast(message: String) = Toast.makeText(this, message, Toast.LENGTH_LONG).show()
-    private fun stamp(at: Long) = SimpleDateFormat("d/M h:mm a", Locale.US).format(Date(at))
+    private fun stamp(at: Long) = SimpleDateFormat("d MMM, h:mm a", Locale.US).format(Date(at))
 }

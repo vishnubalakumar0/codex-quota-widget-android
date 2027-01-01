@@ -40,7 +40,10 @@ abstract class QuotaActivity : Activity() {
     }
 
     protected fun LinearLayout.part(child: View, gap: Int = 0) {
-        addView(child, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f).apply { marginStart = dp(gap) })
+        addView(child, LinearLayout.LayoutParams(0, WRAP_CONTENT, 1f).apply {
+            marginStart = dp(gap)
+            marginEnd = dp(gap)
+        })
     }
 
     protected fun label(value: String, size: Int = 14, color: Int = muted, strong: Boolean = false) =
@@ -50,6 +53,7 @@ abstract class QuotaActivity : Activity() {
             if (strong) typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
             setTextColor(color)
             setLineSpacing(0f, 1.08f)
+            includeFontPadding = false
             setPadding(0, dp(4), 0, dp(4))
         }
 
