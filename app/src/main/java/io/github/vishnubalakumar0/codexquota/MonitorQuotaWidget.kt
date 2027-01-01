@@ -74,8 +74,7 @@ internal object MonitorQuotaWidget {
         device: DeviceUsage = DeviceUsage.read(context)): RemoteViews {
         val views = RemoteViews(context.packageName, R.layout.monitor_widget)
         val aurora = style == WidgetStyle.AURORA
-        val settings = PollingSettings(context)
-        val interval = settings.intervalSeconds
+        val widgetAuto = PollingSettings(context).widgetAutoRefresh
         views.setContentDescription(R.id.monitor_style, "${style.title}. Switch to ${style.next.title}")
         views.setOnClickPendingIntent(R.id.monitor_style, PendingIntent.getBroadcast(context, widgetId,
             Intent(context, CodexQuotaWidgetProvider::class.java).setAction(CodexQuotaWidgetProvider.ACTION_STYLE)
@@ -83,11 +82,11 @@ internal object MonitorQuotaWidget {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE))
         val fontScale = context.resources.configuration.fontScale.coerceAtLeast(1f)
         val narrow = width < 264 * fontScale
-        val autoValue = if (interval == 0) "off" else "${interval}s"
-        views.setTextViewText(R.id.monitor_auto, if (narrow) "Auto\n$autoValue" else "App auto · $autoValue")
-        views.setTextColor(R.id.monitor_auto,context.getColor(if (interval == 0) R.color.monitor_muted else R.color.monitor_mint))
-        views.setContentDescription(R.id.monitor_auto, if (interval == 0)
-            "Check now and enable automatic refresh while the app is open" else "Disable in-app auto refresh")
+        val autoValue = if (widgetAuto) "${QuotaRefreshJob.WIDGET_INTERVAL_MINUTES}m" else "off"
+        views.setTextViewText(R.id.monitor_auto, if (narrow) "Auto\n$autoValue" else "Auto · $autoValue")
+        views.setTextColor(R.id.monitor_auto, context.getColor(if (widgetAuto) R.color.monitor_mint else R.color.monitor_muted))
+        views.setContentDescription(R.id.monitor_auto, if (widgetAuto) "Turn off widget Auto refresh" else
+            "Check now and enable automatic widget refresh about every ${QuotaRefreshJob.WIDGET_INTERVAL_MINUTES} minutes")
         views.setOnClickPendingIntent(R.id.monitor_auto, PendingIntent.getBroadcast(context, 1,
             Intent(context,CodexQuotaWidgetProvider::class.java).setAction(CodexQuotaWidgetProvider.ACTION_AUTO),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE))

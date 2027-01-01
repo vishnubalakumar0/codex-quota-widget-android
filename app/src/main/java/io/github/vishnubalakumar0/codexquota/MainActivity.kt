@@ -276,7 +276,7 @@ class MainActivity : QuotaActivity() {
 
     private fun help() {
         AlertDialog.Builder(this).setTitle("Reading your quota")
-            .setMessage("The dials show your remaining allowance. Standby means the five-hour window reported zero usage. Refresh after a reset to check the new balance.\n\nResize the widget vertically for more accounts. The grid switches styles. Auto checks only while this screen is visible.")
+            .setMessage("The dials show your remaining allowance. Standby means the five-hour window reported zero usage. Refresh after a reset to check the new balance.\n\nDashboard Auto checks while this screen is open. Widget Auto is separate and checks about every 15 minutes even when the app is closed. Resize the widget vertically for more accounts.")
             .setPositiveButton("Close", null)
             .setNeutralButton("Diagnostics") { _, _ ->
                 AlertDialog.Builder(this).setTitle("Diagnostics")

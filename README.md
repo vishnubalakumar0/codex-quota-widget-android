@@ -44,9 +44,9 @@ Use only devices you control. Treat both links as private, and don't post them i
 
 ## How refresh works
 
-Use **Turn on auto refresh** on the dashboard to check immediately and continue at the selected interval while that screen stays visible. Choose **5, 10, 30, 60 or 300 seconds** in Settings. Turning on **App auto** from the widget also requests one check at once, even if the app is closed. Repeated checks run while the dashboard is open. **Refresh on open** is independent; select **Manual** and turn it off for manual-only checks.
+Tap **Auto** on the home-screen widget to request a quota check now and enable recurring checks even when the app is closed. The widget shows **Auto · 15m** when enabled. Android schedules these checks about every 15 minutes and may delay them when offline or saving battery. Widget Auto is off by default and turns off when you remove the last widget.
 
-When the dashboard closes, scheduled quota checks stop. The widget keeps the last successful balances and updates RAM and storage locally. Reset countdowns can tick without network access. Per-account retry delays still apply; if a quota looks stuck, check the dashboard for the last successful refresh or a sign-in message.
+The dashboard has separate **5, 10, 30, 60 and 300 second** intervals that run only while it is open. For manual-only checks, turn widget Auto off, choose **Manual** in Settings, and turn off **Refresh on open**. The widget keeps the last successful balances and updates RAM and storage locally. Reset countdowns can tick without network access. Per-account retry delays still apply; if a quota looks stuck, check the dashboard for the last successful refresh or a sign-in message.
 
 The app stores credentials and quota snapshots using Android Keystore encryption and contacts ChatGPT directly. It sends no prompts or quota-reset requests. Whether checking usage can start the five-hour window is unverified. See the [privacy details](SECURITY.md).
 

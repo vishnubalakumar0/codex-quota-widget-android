@@ -20,6 +20,10 @@ internal class PollingSettings(context: Context) {
         get() = prefs.getBoolean("refresh_on_open", true)
         set(value) { check(prefs.edit().putBoolean("refresh_on_open", value).commit()) }
 
+    var widgetAutoRefresh: Boolean
+        get() = prefs.getBoolean("widget_auto_refresh", false)
+        set(value) { check(prefs.edit().putBoolean("widget_auto_refresh", value).commit()) }
+
     fun accountLimit(widgetId: Int): Int = prefs.getInt("accounts_$widgetId", 5).coerceIn(1, 5)
     fun setAccountLimit(widgetId: Int, count: Int) {
         require(count in 1..5)

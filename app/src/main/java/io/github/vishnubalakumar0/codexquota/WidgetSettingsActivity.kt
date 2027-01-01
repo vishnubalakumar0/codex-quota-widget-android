@@ -37,7 +37,7 @@ class WidgetSettingsActivity : QuotaActivity() {
             addView(label("All accounts · main screen only", 13))
             addView(intervals)
             addView(onOpen)
-            addView(label("No background polling. Retry delays may apply.", 13))
+            addView(label("These settings apply only to the dashboard. Retry delays may apply.", 13))
         })
         val count = if (widgetId == AppWidgetManager.INVALID_APPWIDGET_ID) null else
             picker((1..5).map { if (it == 1) "1 account" else "Up to $it accounts" }, settings.accountLimit(widgetId) - 1)
@@ -53,10 +53,10 @@ class WidgetSettingsActivity : QuotaActivity() {
                 addView(label("Accounts in app order", 13))
                 addView(count)
             }
-            addView(label("Bars show quota left. Tap Auto on the widget to toggle in-app polling. Resize vertically for more accounts.", 13))
+            addView(label("Tap Auto on the widget for background checks about every 15 minutes. This is off by default. Resize vertically for more accounts.", 13))
             addView(label("A negative timer means the reset is overdue. Refresh to check the new balance.", 13))
         })
-        root.addView(label("It’s unclear whether checking usage starts the five-hour window. For manual tests, choose Manual and turn off refresh on open.", 13).apply {
+        root.addView(label("It’s unclear whether checking usage starts the five-hour window. For manual tests, choose Manual, turn off refresh on open, and turn off widget Auto.", 13).apply {
             setPadding(dp(4), dp(16), dp(4), dp(4))
         })
         root.addView(button("Save settings", true) {

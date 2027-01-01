@@ -27,12 +27,10 @@ internal class QuotaRuntime private constructor(private val app: Context) {
     private val repository = QuotaRepository(store, notifyChange = ::redraw)
     private val history = app.getSharedPreferences("diagnostics", Context.MODE_PRIVATE)
 
-    fun toggleAuto(): Boolean {
+    fun toggleAuto() {
         settings.toggleAuto()
-        val enabled = settings.intervalSeconds > 0
         polling.reschedule(checkNow = true)
         redraw()
-        return enabled
     }
 
     fun redraw() {
@@ -46,9 +44,8 @@ internal class QuotaRuntime private constructor(private val app: Context) {
     @Synchronized fun clearDiagnostics() = history.edit().clear().apply()
 
     @Synchronized
-    private fun recordCheck(manual: Boolean) {
+    private fun recordCheck(event: String) {
         val stamp = DateFormat.getTimeInstance(DateFormat.SHORT, java.util.Locale.US).format(Date())
-        val event = if (manual) "Manual check finished" else "In-app check finished"
         history.edit().putString("events", ("$stamp  $event\n" + diagnostics())
             .lineSequence().take(30).joinToString("\n")).apply()
     }
@@ -64,14 +61,18 @@ internal class QuotaRuntime private constructor(private val app: Context) {
         }
     }
 
-    fun checkBalances(manual: Boolean, permitted: () -> Boolean) {
+    fun checkBalances(manual: Boolean, widgetAuto: Boolean = false, permitted: () -> Boolean) {
         active.incrementAndGet()
         redraw()
         try {
             repository.refreshAll(manual, permitted)
         } finally {
             active.decrementAndGet()
-            recordCheck(manual)
+            recordCheck(when {
+                widgetAuto -> "Widget Auto check finished"
+                manual -> "Manual check finished"
+                else -> "In-app check finished"
+            })
             redraw()
         }
     }

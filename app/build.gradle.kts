@@ -10,8 +10,8 @@ android {
         applicationId = "io.github.vishnubalakumar0.codexquota"
         minSdk = 26
         targetSdk = 35
-        versionName = "2.1.3"
-        versionCode = 5
+        versionName = "2.1.4"
+        versionCode = 6
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     compileOptions {

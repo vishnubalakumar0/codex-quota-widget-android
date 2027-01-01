@@ -60,12 +60,12 @@ class WidgetTest {
         val width = (180 * density).toInt()
         val height = (164 * density).toInt()
         val settings = PollingSettings(context)
-        settings.intervalSeconds = 300
+        settings.widgetAutoRefresh = true
         val widget = try {
             MonitorQuotaWidget.build(context, listOf(account("1", now), account("2", now)), 164, width = 180)
                 .apply(context, FrameLayout(context))
         } finally {
-            settings.intervalSeconds = 0
+            settings.widgetAutoRefresh = false
         }
         widget.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
             View.MeasureSpec.makeMeasureSpec(height, View.MeasureSpec.EXACTLY))
@@ -78,7 +78,7 @@ class WidgetTest {
             assertTrue("Expected at least ${gap}dp between buttons", right.left - left.right >= (gap * density).toInt())
         }
         assertTrue(buttons.last().right <= width - (8 * density).toInt())
-        assertEquals("Auto\n300s", widget.findViewById<TextView>(R.id.monitor_auto).text.toString())
+        assertEquals("Auto\n15m", widget.findViewById<TextView>(R.id.monitor_auto).text.toString())
         assertTrue(widget.findViewById<TextView>(R.id.monitor_stamp).text.toString().endsWith("+1"))
         assertFalse("Widget background must not open the dashboard", widget.performClick())
     }

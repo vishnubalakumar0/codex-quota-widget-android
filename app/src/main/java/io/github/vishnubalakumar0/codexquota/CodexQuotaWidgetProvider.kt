@@ -12,11 +12,16 @@ class CodexQuotaWidgetProvider : AppWidgetProvider() {
         when (intent.action) {
             ACTION_REFRESH -> QuotaRefreshJob.request(context)
             ACTION_AUTO -> {
-                val runtime = QuotaRuntime.get(context)
-                if (runtime.toggleAuto() && !runtime.polling.active) {
+                val settings = PollingSettings(context)
+                settings.widgetAutoRefresh = !settings.widgetAutoRefresh
+                if (settings.widgetAutoRefresh) {
+                    QuotaRefreshJob.scheduleWidgetAuto(context)
                     QuotaRefreshJob.request(context)
                     Toast.makeText(context, R.string.widget_auto_enabled, Toast.LENGTH_LONG).show()
+                } else {
+                    QuotaRefreshJob.cancelWidgetAuto(context)
                 }
+                renderAll(context)
             }
             ACTION_DEVICE_STATS -> renderAll(context)
             ACTION_STYLE -> {
@@ -26,12 +31,18 @@ class CodexQuotaWidgetProvider : AppWidgetProvider() {
                 prefs.setStyle(id, prefs.style(id).next)
                 renderAll(context)
             }
-            Intent.ACTION_TIMEZONE_CHANGED, Intent.ACTION_TIME_CHANGED -> renderAll(context)
+            Intent.ACTION_TIMEZONE_CHANGED, Intent.ACTION_TIME_CHANGED,
+            Intent.ACTION_MY_PACKAGE_REPLACED, "quota.toggle.foreground" -> renderAll(context)
             else -> super.onReceive(context, intent)
         }
     }
 
-    override fun onUpdate(context: Context, manager: AppWidgetManager, widgetIds: IntArray) = renderAll(context)
+    override fun onUpdate(context: Context, manager: AppWidgetManager, widgetIds: IntArray) {
+        if (widgetIds.isNotEmpty() && PollingSettings(context).widgetAutoRefresh) {
+            QuotaRefreshJob.scheduleWidgetAuto(context)
+        }
+        renderAll(context)
+    }
 
     override fun onAppWidgetOptionsChanged(context: Context, manager: AppWidgetManager,
         appWidgetId: Int, newOptions: Bundle) = renderAll(context)
@@ -40,9 +51,14 @@ class CodexQuotaWidgetProvider : AppWidgetProvider() {
         appWidgetIds.forEach(PollingSettings(context)::removeWidget)
     }
 
+    override fun onDisabled(context: Context) {
+        PollingSettings(context).widgetAutoRefresh = false
+        QuotaRefreshJob.cancelWidgetAuto(context)
+    }
+
     companion object {
         const val ACTION_STYLE = "quota.change.layout"
-        const val ACTION_AUTO = "quota.toggle.foreground"
+        const val ACTION_AUTO = "quota.toggle.widget-auto"
         const val ACTION_REFRESH = "quota.check.now"
         const val ACTION_DEVICE_STATS = "quota.sample.device"
         fun renderAll(context: Context) {
