@@ -3,7 +3,7 @@
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical"
         android:paddingHorizontal="6dp" android:layout_marginBottom="2dp">
         <TextView style="@style/MonitorMeta" android:id="@+id/monitor_stamp" android:layout_width="wrap_content" />
-        <Chronometer style="@style/MonitorMeta" android:id="@+id/monitor_age" android:gravity="end" android:layout_marginStart="4dp"
+        <TextView style="@style/MonitorMeta" android:id="@+id/monitor_device_usage" android:gravity="end" android:layout_marginStart="4dp"
             android:layout_width="0dp" android:layout_weight="1"/>
     </LinearLayout>
     <TextView style="@style/MonitorMeta" android:id="@+id/monitor_empty" android:text="@string/connect_accounts"

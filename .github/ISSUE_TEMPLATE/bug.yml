@@ -5,12 +5,12 @@ body:
     attributes:
       value: |
         Issues are public. Leave out account names, codes, tokens, sign-in URLs and personal screenshots.
-        Use [private reporting](https://github.com/vishnubalakumar0/codex-quota-widget-android/security/advisories/new) for security issues.
+        Use [private reporting](https://github.com/vishnubalakumar0/codex-usage-tracker-android/security/advisories/new) for security issues.
   - type: input
     id: version
     attributes:
       label: App and Android versions
-      placeholder: "Codex Quota 2.0.0, Android 15"
+      placeholder: "Codex Usage Tracker 2.1.0, Android 15"
     validations:
       required: true
   - type: input

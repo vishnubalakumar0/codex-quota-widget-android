@@ -27,6 +27,12 @@ internal class QuotaRuntime private constructor(private val app: Context) {
     private val repository = QuotaRepository(store, notifyChange = ::redraw)
     private val history = app.getSharedPreferences("diagnostics", Context.MODE_PRIVATE)
 
+    fun toggleAuto() {
+        settings.toggleAuto()
+        polling.reschedule(checkNow = true)
+        redraw()
+    }
+
     fun redraw() {
         ui.post {
             runCatching { MonitorQuotaWidget.renderAll(app, refreshing) }

@@ -60,8 +60,12 @@ class WidgetSettingsActivity : QuotaActivity() {
             setPadding(dp(4), dp(16), dp(4), dp(4))
         })
         root.addView(button("Save settings", true) {
+            val previousInterval = settings.intervalSeconds
             settings.intervalSeconds = PollingSettings.INTERVALS[intervals.selectedItemPosition]
             settings.refreshOnOpen = onOpen.isChecked
+            if (settings.intervalSeconds != previousInterval) {
+                QuotaRuntime.get(this).polling.reschedule(checkNow = true)
+            }
             if (count != null) settings.setAccountLimit(widgetId, count.selectedItemPosition + 1)
             if (style != null) settings.setStyle(widgetId, WidgetStyle.entries[style.selectedItemPosition])
             CodexQuotaWidgetProvider.renderAll(this)

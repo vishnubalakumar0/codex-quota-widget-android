@@ -78,6 +78,9 @@ class MainActivity : QuotaActivity() {
                 }.apply { isEnabled = !busy; alpha = if (busy) .65f else 1f })
                 part(button("Add widget", click = ::pin), 8)
             })
+            addView(button(if (interval == 0) "Turn on auto refresh" else "Turn off auto refresh") {
+                runtime.toggleAuto()
+            })
         }
         addView(connection(accounts.size, state.pending))
         accounts.forEach { addView(accountPanel(it)) }
@@ -267,7 +270,7 @@ class MainActivity : QuotaActivity() {
         val widgets = AppWidgetManager.getInstance(this)
         val provider = ComponentName(this, CodexQuotaWidgetProvider::class.java)
         if (!widgets.isRequestPinAppWidgetSupported || !widgets.requestPinAppWidget(provider, null, null)) {
-            toast("Long-press the home screen and choose Widgets → Codex Quota.")
+            toast("Long-press the home screen and choose Widgets → Codex Usage Tracker.")
         }
     }
 

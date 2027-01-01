@@ -75,10 +75,10 @@ internal class BrowserLogin(
                 }
                 val result = params["code"]
                 if ("error" in params || result.isNullOrBlank()) {
-                    reply(socket, false, "Sign-in was not approved. Return to Codex Quota.")
+                    reply(socket, false, "Sign-in was not approved. Return to Codex Usage Tracker.")
                     throw Denied()
                 }
-                reply(socket, true, "Approval received. Return to Codex Quota to check your account.")
+                reply(socket, true, "Approval received. Return to Codex Usage Tracker to check your account.")
                 result
             } ?: continue
             val accepted = synchronized(this) {

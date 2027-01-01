@@ -1,4 +1,4 @@
-# Using Codex Quota
+# Using Codex Usage Tracker
 
 [Back to the project](../README.md) · [Install from source](build.md) · [Privacy](../SECURITY.md)
 
@@ -44,10 +44,14 @@ The large values show **remaining allowance**. In the app, expand **Usage foreca
 
 Dates use **day/month** and the phone's local **12-hour AM/PM** clock. The last-success time at the top reflects the oldest displayed account. A countdown can tick locally without a network request.
 
+## Read phone RAM and storage
+
+The widget header shows approximate device RAM in use and the percentage of internal data storage in use. Android's storage screen can use different totals. Android can refresh the readings about every 30 minutes while the dashboard is closed, subject to system scheduling. Tap the RAM and storage line for an immediate local update. These readings are available even without a signed-in account and are never sent with quota requests.
+
 ## Choose when to refresh
 
 Open **Settings → Refresh**. For strictly manual checks, select **Manual**, turn off **Refresh on open**, and save. Tap **Refresh** in the app or **↻** on the widget when you want an update.
 
-**Auto** toggles a shared foreground interval. It restores your last selection, initially 30 seconds. The available intervals are 5, 10, 30, 60 and 300 seconds. Leaving the main screen stops periodic checks. An in-flight request can finish, and Android may defer a one-time manual request until connected.
+**Turn on auto refresh** starts a check from the dashboard and restores your last interval, initially 30 seconds. The widget's **Auto** button changes the same setting. If you enable it from the home screen while the dashboard is closed, automatic quota checks wait for the dashboard to open. The available intervals are 5, 10, 30, 60 and 300 seconds. Leaving the main screen stops periodic checks. An in-flight request can finish, and Android may defer a one-time manual request until connected.
 
 If data looks stuck, check connectivity and the last-success time, then open **? → Diagnostics**. Never post unredacted account details, browser links or codes in an issue.

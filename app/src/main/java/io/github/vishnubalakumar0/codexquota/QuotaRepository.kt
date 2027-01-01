@@ -65,9 +65,11 @@ internal class QuotaRepository(
                     retried = true
                     continue
                 }
+                val requestedAt = clock()
                 val quota = api.fetch(owner.auth)
                 val at = clock()
-                replace(owner) { Account(it.id, it.name, it.auth, quota, at, at + 5_000L) }
+                // A five-second foreground interval should not skip the next tick after network latency.
+                replace(owner) { Account(it.id, it.name, it.auth, quota, at, requestedAt + 5_000L) }
                 return false
             } catch (failure: InterruptedException) {
                 Thread.currentThread().interrupt()

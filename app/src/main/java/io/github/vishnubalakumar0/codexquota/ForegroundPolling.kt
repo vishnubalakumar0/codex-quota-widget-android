@@ -37,9 +37,11 @@ internal class ForegroundPolling(
         handler.removeCallbacks(poll)
         handler.removeCallbacks(tick)
     }
-    fun reschedule() {
+    fun reschedule(checkNow: Boolean = false) {
         handler.removeCallbacks(poll)
-        if (active) scheduleNext()
+        if (!active) return
+        if (checkNow && intervalSeconds() > 0) refresh()
+        scheduleNext()
     }
     private fun scheduleNext() {
         val interval = intervalSeconds()

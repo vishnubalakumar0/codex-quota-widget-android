@@ -1,7 +1,7 @@
 <resources>
-    <string name="app_name">Codex Quota</string>
-    <string name="widget_description">Check five-hour and weekly Codex limits, reset dates and remaining quota.</string>
-    <string name="connect_accounts">Open Codex Quota to add an account</string>
+    <string name="app_name">Codex Usage Tracker</string>
+    <string name="widget_description">See Codex quotas, reset times, phone RAM and internal storage.</string>
+    <string name="connect_accounts">Open Codex Usage Tracker to add an account</string>
     <string name="switch_layout">Change widget design</string>
     <string name="widget_settings">Choose layout and refresh settings</string>
     <string name="refreshing_accounts">Checking usage</string>

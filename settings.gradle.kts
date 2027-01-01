@@ -13,5 +13,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "CodexQuotaAndroid"
+rootProject.name = "CodexUsageTrackerAndroid"
 include(":app")

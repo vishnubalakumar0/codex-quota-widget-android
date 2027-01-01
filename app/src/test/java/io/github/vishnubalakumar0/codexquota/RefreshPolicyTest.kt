@@ -108,6 +108,28 @@ class RefreshPolicyTest {
         } finally { release.countDown(); executor.shutdownNow() }
     }
 
+    @Test fun fiveSecondPollingIsNotDelayedBySuccessfulRequestLatency() {
+        var now = epoch
+        var calls = 0
+        val store = MemoryStore(AccountState(listOf(account())))
+        val client = object : QuotaClient {
+            override fun fetch(auth: CodexAuth.AuthState): Quota {
+                calls++
+                now += 700
+                return Quota("business", WindowQuota(22), null)
+            }
+            override fun refresh(auth: CodexAuth.AuthState) = error("not needed")
+        }
+        val repository = QuotaRepository(store, client, { now })
+        repository.refreshAll()
+        assertEquals(epoch + 700, store.state.accounts.single().fetchedAt)
+        repository.refreshAll()
+        assertEquals(1, calls)
+        now = epoch + 5_000
+        repository.refreshAll()
+        assertEquals(2, calls)
+    }
+
     @Test fun disabledOrBackgroundedRequestDoesNotFetchAnyAccount() {
         val client = object : QuotaClient {
             override fun fetch(auth: CodexAuth.AuthState): Quota = error("must not fetch")

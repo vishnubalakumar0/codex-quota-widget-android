@@ -75,4 +75,25 @@ class ForegroundPollingTest {
             polling.stop()
         }
     }
+
+    @Test fun enablingAutoWhileVisibleChecksImmediatelyAndDisablingStopsIt() {
+        var interval = 0
+        var checks = 0
+        val polling = ForegroundPolling(Handler(Looper.getMainLooper()), { interval }, { false }, { checks++ }, {})
+        polling.start()
+        interval = 5
+        polling.reschedule(checkNow = true)
+        assertEquals(1, checks)
+        val looper = shadowOf(Looper.getMainLooper())
+        looper.idleFor(Duration.ofSeconds(5))
+        assertEquals(2, checks)
+        interval = 0
+        polling.reschedule(checkNow = true)
+        looper.idleFor(Duration.ofSeconds(10))
+        assertEquals(2, checks)
+        polling.stop()
+        interval = 5
+        polling.reschedule(checkNow = true)
+        assertEquals(2, checks)
+    }
 }

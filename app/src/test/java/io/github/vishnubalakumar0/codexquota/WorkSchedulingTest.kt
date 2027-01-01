@@ -44,6 +44,17 @@ class WorkSchedulingTest {
         assertEquals(WorkInfo.State.ENQUEUED, work.single().state)
     }
 
+    @Test fun widgetDeviceUpdateDoesNotEnqueueQuotaWork() {
+        val provider = CodexQuotaWidgetProvider()
+        provider.onReceive(context, Intent(context, CodexQuotaWidgetProvider::class.java)
+            .setAction(CodexQuotaWidgetProvider.ACTION_DEVICE_STATS))
+        val manager = WorkManager.getInstance(context)
+        provider.onUpdate(context, manager = android.appwidget.AppWidgetManager.getInstance(context),
+            widgetIds = intArrayOf())
+        assertTrue(manager.getWorkInfosByTag(QuotaRefreshWorker::class.java.name).get().isEmpty())
+        assertTrue(manager.getWorkInfosForUniqueWork(QuotaRefreshJob.MANUAL).get().isEmpty())
+    }
+
     @Test fun settingsAndAccountCountSurviveRecreation() {
         PollingSettings(context).apply {
             intervalSeconds = 10

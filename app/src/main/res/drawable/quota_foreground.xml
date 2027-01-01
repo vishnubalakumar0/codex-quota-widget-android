@@ -1,20 +1,13 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp"
     android:viewportWidth="108" android:viewportHeight="108">
-    <!-- Two allowance windows form a Q inside the adaptive icon safe zone. -->
     <path
-        android:pathData="M60.6,31.75 A22,22 0,1 0,58.4 73.05"
+        android:pathData="M35,61H40V73H35Q33,73 33,71V63Q33,61 35,61Z M51.5,53H56.5V73H51.5Q49.5,73 49.5,71V55Q49.5,53 51.5,53Z M68,44H73V73H68Q66,73 66,71V46Q66,44 68,44Z"
+        android:fillColor="@color/launcher_week" />
+    <path
+        android:pathData="M35,50 L47,44 L54,46 L70,33 M62,33 H70 V41"
         android:strokeColor="@color/quota_primary"
         android:strokeLineCap="round"
-        android:strokeWidth="9.5" />
-    <path
-        android:pathData="M71.43,41.67 A22,22 0,0 1,73.04 58.43"
-        android:strokeColor="@color/launcher_week"
-        android:strokeLineCap="round"
-        android:strokeWidth="9.5" />
-    <path
-        android:pathData="M52,52 L71.5,71.5"
-        android:strokeColor="@color/quota_primary"
-        android:strokeLineCap="round"
-        android:strokeWidth="9.5" />
+        android:strokeLineJoin="round"
+        android:strokeWidth="4" />
 </vector>

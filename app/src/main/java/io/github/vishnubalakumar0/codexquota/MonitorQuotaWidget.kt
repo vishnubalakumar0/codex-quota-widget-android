@@ -52,13 +52,17 @@ internal object MonitorQuotaWidget {
     fun renderAll(context: Context, refreshing: Boolean = false) {
         val manager = AppWidgetManager.getInstance(context)
         val state = runCatching { QuotaRuntime.get(context).store.read() }
-        manager.getAppWidgetIds(ComponentName(context, CodexQuotaWidgetProvider::class.java)).forEach { id ->
+        val ids = manager.getAppWidgetIds(ComponentName(context, CodexQuotaWidgetProvider::class.java))
+        if (ids.isEmpty()) return
+        val device = DeviceUsage.read(context)
+        ids.forEach { id ->
             val options = manager.getAppWidgetOptions(id)
             val height = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 164)
             manager.updateAppWidget(id, build(context, state.getOrNull()?.accounts.orEmpty(), height,
                 storageError = state.isFailure, accountLimit = PollingSettings(context).accountLimit(id),
                 widgetId = id, refreshing = refreshing,
-                width = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 315)))
+                width = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 315),
+                device = device))
         }
     }
 
@@ -66,7 +70,8 @@ internal object MonitorQuotaWidget {
         now: Long = System.currentTimeMillis(), storageError: Boolean = false,
         accountLimit: Int = 5, widgetId: Int = AppWidgetManager.INVALID_APPWIDGET_ID,
         refreshing: Boolean = false, width: Int = 315,
-        style: WidgetStyle = PollingSettings(context).style(widgetId)): RemoteViews {
+        style: WidgetStyle = PollingSettings(context).style(widgetId),
+        device: DeviceUsage = DeviceUsage.read(context)): RemoteViews {
         val views = RemoteViews(context.packageName, R.layout.monitor_widget)
         val aurora = style == WidgetStyle.AURORA
         val settings = PollingSettings(context)
@@ -117,14 +122,21 @@ internal object MonitorQuotaWidget {
         }
         val oldest = displayed.minOfOrNull { it.fetchedAt } ?: 0
         val stamp = if (oldest > 0) timeOnly(oldest) else "never"
-        views.setTextViewText(R.id.monitor_stamp, if (narrow) "Sync: $stamp" else "Last success: $stamp")
-        val ageFormat = if (narrow) "Age %s" else "Age %s · stale ≥1h"
-        // setBase renders immediately, before RemoteViews.setChronometer applies its format.
-        views.setString(R.id.monitor_age, "setFormat", ageFormat)
-        views.setChronometer(R.id.monitor_age, SystemClock.elapsedRealtime() - (now - oldest).coerceAtLeast(0),
-            ageFormat, oldest > 0 && !style.staticReset)
-        if (style.staticReset) views.setTextViewText(R.id.monitor_age, style.title)
-        else if (oldest == 0L) views.setTextViewText(R.id.monitor_age, if (narrow) "Refresh ↻" else "Manual refresh · ↻")
+        val compactStats = width < 220 * fontScale
+        views.setTextViewText(R.id.monitor_stamp, if (compactStats) stamp else "Sync: $stamp")
+        views.setContentDescription(R.id.monitor_stamp, "Last successful quota refresh: $stamp")
+        val ram = device.ramUsed?.let { "$it%" } ?: "—"
+        val storage = device.storageUsed?.let { "$it%" } ?: "—"
+        val storageLabel = if (compactStats) "Disk" else "Storage"
+        views.setTextViewText(R.id.monitor_device_usage, "RAM $ram · $storageLabel $storage")
+        views.setTextViewTextSize(R.id.monitor_device_usage, TypedValue.COMPLEX_UNIT_SP, if (compactStats) 9f else 10f)
+        val ramDescription = device.ramUsed?.let { "$it percent used" } ?: "unavailable"
+        val storageDescription = device.storageUsed?.let { "$it percent used" } ?: "unavailable"
+        views.setContentDescription(R.id.monitor_device_usage,
+            "Phone RAM: $ramDescription. Internal storage: $storageDescription. Tap to update device readings.")
+        views.setOnClickPendingIntent(R.id.monitor_device_usage, PendingIntent.getBroadcast(context, 0,
+            Intent(context, CodexQuotaWidgetProvider::class.java).setAction(CodexQuotaWidgetProvider.ACTION_DEVICE_STATS),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE))
         views.setViewVisibility(R.id.monitor_empty, if (accounts.isEmpty() || storageError) View.VISIBLE else View.GONE)
         views.setTextViewText(R.id.monitor_empty, if (storageError) "Storage unavailable · open app"
             else context.getString(R.string.connect_accounts))

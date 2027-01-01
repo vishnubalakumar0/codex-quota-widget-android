@@ -1,12 +1,13 @@
 # Security and privacy
 
-For a security concern, use [GitHub's private vulnerability report form](https://github.com/vishnubalakumar0/codex-quota-widget-android/security/advisories/new). Include the app version, Android version, impact and steps using invented data. Keep account identifiers, tokens, device codes, sign-in links, callbacks and real usage screenshots out of reports.
+For a security concern, use [GitHub's private vulnerability report form](https://github.com/vishnubalakumar0/codex-usage-tracker-android/security/advisories/new). Include the app version, Android version, impact and steps using invented data. Keep account identifiers, tokens, device codes, sign-in links, callbacks and real usage screenshots out of reports.
 
 ## What the app stores
 
 - Account labels, identifiers, tokens, snapshots, pending device sign-in and per-account retry state are kept in an AES-GCM encrypted document. Android Keystore holds the key. The app opts out of Android cloud backup and device transfer.
 - Layout and refresh preferences and a short diagnostic history are stored separately in app-private preferences. **? → Diagnostics → Clear** removes diagnostic entries.
 - The launcher receives the names and quota data needed for the widget. An account label can initially be an email address. Use **⋯ → Rename** before adding the widget to a visible home screen.
+- The widget samples total and available phone RAM and internal storage through Android. Those readings are computed on-device and sent only to the launcher for display.
 
 ## Network and sign-in
 
@@ -14,6 +15,6 @@ The app uses `auth.openai.com` for sign-in and token renewal. Browser sign-in us
 
 Usage is read with an authenticated `GET` to `https://chatgpt.com/backend-api/wham/usage` for each account. This is an unofficial integration. Server behavior can change. The app has no hosted quota proxy, analytics service or inference client.
 
-Successful checks are deduplicated for five seconds. Failures back off per account from 30 seconds to six hours, respecting longer server retry delays. No periodic background usage check is scheduled.
+Successful quota requests are deduplicated for five seconds from request start. Failures back off per account from 30 seconds to six hours, respecting longer server retry delays. No periodic background network check is scheduled. Android's widget update only refreshes on-device readings and redraws cached data.
 
 If you expose a credential, revoke the associated session through your account provider and reconnect. Removing a local account alone does not revoke a server session.

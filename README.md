@@ -1,60 +1,63 @@
+<p align="center"><img src="docs/images/logo.svg" width="96" alt="Codex Usage Tracker app logo"></p>
+<h1 align="center">Codex Usage Tracker for Android</h1>
+<p align="center">See your Codex allowance, reset times, and phone RAM and storage from your home screen.</p>
 <p align="center">
-  <img src="docs/images/logo.svg" width="84" alt="Codex Quota logo">
+  <a href="https://github.com/vishnubalakumar0/codex-usage-tracker-android/releases/latest">Download APK</a> ·
+  <a href="#build-and-run">Build from source</a> ·
+  <a href="docs/guide.md">Widget guide</a> ·
+  <a href="SECURITY.md">Privacy</a>
+</p>
+<p align="center">
+  <a href="https://github.com/vishnubalakumar0/codex-usage-tracker-android/actions/workflows/android.yml"><img src="https://github.com/vishnubalakumar0/codex-usage-tracker-android/actions/workflows/android.yml/badge.svg" alt="Android build checks"></a>
 </p>
 
-<h1 align="center">Codex Quota Widget for Android</h1>
+<p align="center"><img src="docs/images/device-usage.png" width="380" alt="Dark Aurora widget showing RAM at 62%, internal storage at 48%, and quota and reset times for two sample accounts"></p>
+<p align="center"><em>Aurora with two sample accounts. RAM and internal storage are in the widget header.</em></p>
 
-<p align="center">
-  See how much of your <strong>5-hour and weekly Codex allowance</strong> is left and when it resets, right on your home screen.
-</p>
+## What it tracks
 
-<p align="center">
-  <a href="https://github.com/vishnubalakumar0/codex-quota-widget-android/actions/workflows/android.yml"><img src="https://github.com/vishnubalakumar0/codex-quota-widget-android/actions/workflows/android.yml/badge.svg" alt="Android checks"></a>
-  <br>
-  <a href="#install">Install</a> · <a href="#first-use">First use</a> · <a href="docs/guide.md">Widget guide</a> · <a href="SECURITY.md">Privacy</a> · <a href="docs/build.md">Build and test</a>
-</p>
+- **Codex quota:** percentage remaining in the five-hour and weekly windows, plus monthly quota when the service supplies one. Reset timestamps use day/month and the phone's local 12-hour clock. The dashboard also shows a usage forecast.
+- **Up to five accounts:** connect ChatGPT workspaces separately, including Business where supported. Each account keeps its own login, quota snapshot and retry status.
+- **Six home-screen layouts:** Gauges, Aurora, Liquid, Rings, Segments and Compact bars. Choose a style per widget and resize to show more accounts. The widget follows Android's light or dark theme.
+- **Phone readings:** device-wide RAM and internal-storage usage stay visible after you close the dashboard. Android schedules a local update about every 30 minutes, subject to its power settings. Tap the RAM and storage line for a fresh reading without contacting ChatGPT.
 
-<p align="center">
-  <img src="docs/images/gauges.png" width="31%" alt="Gauges: five-hour and weekly balances with reset countdowns">
-  <img src="docs/images/aurora.png" width="31%" alt="Aurora: large percentages and local reset dates">
-  <img src="docs/images/liquid.png" width="31%" alt="Liquid: remaining quotas shown as fill levels">
-</p>
+This is an unofficial app. Codex access and usage data depend on your plan and workspace policy. The ChatGPT usage endpoint may change.
 
-<p align="center"><em>Gauges, Aurora and Liquid with two sample accounts. <a href="docs/guide.md#layouts">See all six layouts</a>.</em></p>
+## Install and set up
 
-Check your limits before starting a coding session, or compare workspaces without switching your desktop login. Each account has its own percentages, refresh status and usage forecast. The widget stacks up to **five accounts** and adapts as you resize it.
+1. On **Android 8.0 or newer**, download the signed APK from the [latest GitHub release](https://github.com/vishnubalakumar0/codex-usage-tracker-android/releases/latest). Open it on your phone. If prompted, allow installation from the browser or file manager you used.
+2. Open **Codex Usage Tracker → Sign in with ChatGPT**, select your account and workspace in the browser, approve, and return to the app. The app also supports a device code and sign-in on a second phone you control.
+3. Tap **Add account** for another workspace. Use **⋯ → Rename** to give the account a short label suitable for your home screen.
+4. Tap **Add widget**, or long-press the home screen and choose **Widgets → Codex Usage Tracker**. Tap the grid to switch styles, the sliders to choose settings, or **↻** to request new quota data.
 
-This is an **unofficial** Android app for ChatGPT accounts with Codex access, including ChatGPT Business. The usage endpoint can change, and availability depends on your plan and workspace policy. OpenAI does not maintain or endorse this project.
+If you installed a debug build, Android may reject a signed release as an update. See [how to keep your saved logins](docs/build.md#updating-an-installation) before changing or removing an existing app.
 
-## Install
+## How refresh works
 
-**Android 8.0 or newer.** Build the app from source with Android Studio or the included Gradle wrapper.
+Use **Turn on auto refresh** on the dashboard to check immediately and continue at the selected interval while that screen stays visible. Choose **5, 10, 30, 60 or 300 seconds** in Settings. The widget's **Auto** button controls the same setting. **Refresh on open** is independent; set the interval to **Manual** and turn it off if you only want checks when you tap **Refresh** or **↻**.
 
-1. In [Android Studio](https://developer.android.com/studio), choose **Get from VCS** or **Clone Repository** and paste:
-   ```text
-   https://github.com/vishnubalakumar0/codex-quota-widget-android.git
-   ```
-2. Let Gradle sync. Install Android SDK Platform 35 if prompted.
-3. Connect your Android device with USB debugging enabled, select it, and press **Run ▶** for `app`.
+When the dashboard closes, scheduled quota checks stop. The widget keeps the last successful balances and updates RAM and storage locally. Reset countdowns can tick without network access. Per-account retry delays still apply; if a quota looks stuck, check the dashboard for the last successful refresh or a sign-in message.
 
-Prefer the terminal? See [Windows, macOS and Linux instructions](docs/build.md). If you already have Codex Quota installed, check [update compatibility](docs/build.md#updating-an-installation) first.
+The app stores credentials and quota snapshots using Android Keystore encryption and contacts ChatGPT directly. It sends no prompts or quota-reset requests. Whether checking usage can start the five-hour window is unverified. See the [privacy details](SECURITY.md).
 
-## First use
+## Layout previews
 
-1. Open **Codex Quota** → **Sign in with ChatGPT**. Select your account and workspace in the browser, approve, then return to the app.
-2. Use **Add account** for another login. Tap **⋯ → Rename** to choose a short, private label for each account.
-3. Tap **Add widget**, or long-press the home screen and choose **Widgets → Codex Quota**. Drag the bottom edge down to show more accounts.
-4. Tap the **grid** to switch designs, **sliders** to set a layout and account limit, or **↻** to refresh without opening the app.
+| Gauges | Liquid | Compact bars |
+| :---: | :---: | :---: |
+| ![Gauges with two sample accounts](docs/images/gauges.png) | ![Liquid with two sample accounts](docs/images/liquid.png) | ![Compact bars with two sample accounts](docs/images/bars.png) |
 
-**Example:** If the widget shows `5h 72%` and `Week 67%`, you have 72% of the five-hour allowance and 67% of the weekly allowance remaining. Each has its own reset time. Monthly quota appears only when the service supplies a monthly window.
+[See all six layouts and resizing examples](docs/guide.md#layouts). All screenshots use sample data.
 
-## Refresh and privacy
+## Build and run
 
-- **Manual** is the default interval. **Refresh on open** is enabled separately. Optional automatic refresh runs only while the app's main screen is visible.
-- Android Keystore protects saved logins and quota snapshots. The app contacts OpenAI directly. It needs no API key, desktop client or hosted proxy.
-- The app sends no prompts or quota-reset requests. Whether checking usage can start a five-hour window is unverified.
-- Keep sign-in links, device codes and callback addresses private. Anyone who can see your home screen can read the widget.
+Install **JDK 17** and **Android SDK Platform 35** (Build Tools 34.0.0 and 35.0.0). In [Android Studio](https://developer.android.com/studio), clone the project, let Gradle sync, connect a device or start an emulator, and run the `app` configuration. Or build from a terminal:
 
-See [sign-in options, refresh settings and troubleshooting](docs/guide.md) or [report a bug](https://github.com/vishnubalakumar0/codex-quota-widget-android/issues/new/choose). Use [private reporting](SECURITY.md) for sensitive issues.
+```sh
+git clone https://github.com/vishnubalakumar0/codex-usage-tracker-android.git
+cd codex-usage-tracker-android
+./gradlew assembleDebug
+```
 
-Maintained by [@vishnubalakumar0](https://github.com/vishnubalakumar0).
+On Windows, use `.\gradlew.bat assembleDebug`. The debug APK is at `app/build/outputs/apk/debug/app-debug.apk`. See [build, verification and signing instructions](docs/build.md).
+
+[Report a bug](https://github.com/vishnubalakumar0/codex-usage-tracker-android/issues/new/choose) · [Report a security issue privately](SECURITY.md)

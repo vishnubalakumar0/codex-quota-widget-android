@@ -5,8 +5,8 @@
 Use **JDK 17**, **Android SDK Platform 35**, SDK Build Tools **34.0.0** and **35.0.0**, and Platform Tools. Set `JAVA_HOME` and `ANDROID_HOME` for terminal builds. Android Studio can install the SDK components through SDK Manager. The Gradle 8.11.1 wrapper is included.
 
 ```sh
-git clone https://github.com/vishnubalakumar0/codex-quota-widget-android.git
-cd codex-quota-widget-android
+git clone https://github.com/vishnubalakumar0/codex-usage-tracker-android.git
+cd codex-usage-tracker-android
 ```
 
 **Windows PowerShell**
@@ -32,7 +32,7 @@ Use `adb -s SERIAL` instead of `adb -d` to choose a specific emulator or device.
 
 ## Updating an installation
 
-The standalone app uses `io.github.vishnubalakumar0.codexquota`. Android keeps apps with different IDs separate. If you used another package, leave it installed while you sign in and add the new widget. Future in-place updates require the same signing key. Uninstalling or clearing storage removes saved logins and widget settings.
+The app uses `io.github.vishnubalakumar0.codexquota`. Updates installed over a GitHub release use its release key and retain your saved logins and widgets. Android cannot install that APK over a copy signed with a different key, including a debug build. If preserving the debug installation matters, keep that copy and build updates with its original key. Uninstalling or clearing storage removes its saved logins and widget settings. Apps with other package IDs stay separate.
 
 ## Verification
 
@@ -59,7 +59,7 @@ The Android app is a single Kotlin module. Start in [the source directory](../ap
 | Area | Files |
 | --- | --- |
 | Dashboard and settings | `MainActivity`, `QuotaActivity`, `WidgetSettingsActivity`, `UsageDial` |
-| Home screen | `CodexQuotaWidgetProvider`, `MonitorQuotaWidget`, `WidgetStyle`, `QuotaIllustration`, [layouts](../app/src/main/res/layout) |
+| Home screen | `CodexQuotaWidgetProvider`, `MonitorQuotaWidget`, `WidgetStyle`, `QuotaIllustration`, `DeviceUsage`, [layouts](../app/src/main/res/layout) |
 | Sign-in and HTTP | `BrowserLogin`, `LoginCoordinator`, `CodexAuth`, `CodexHttp` |
 | Account storage | `AccountStore`, `AccountCodec` |
 | Quota and forecasts | `Quota`, `QuotaPresentation` |
