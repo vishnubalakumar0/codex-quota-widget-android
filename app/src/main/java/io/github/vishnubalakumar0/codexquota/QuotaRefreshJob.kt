@@ -1,12 +1,13 @@
 package io.github.vishnubalakumar0.codexquota
 
 import android.content.Context
+import android.app.AlarmManager
+import android.app.PendingIntent
+import android.content.Intent
 import androidx.work.Constraints
-import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.ExistingWorkPolicy
 import androidx.work.NetworkType
 import androidx.work.OneTimeWorkRequest
-import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.Worker
 import androidx.work.WorkerParameters
@@ -16,6 +17,7 @@ import java.util.concurrent.TimeUnit
 internal object QuotaRefreshJob {
     const val MANUAL = "user-requested-usage"
     const val WIDGET_AUTO = "widget-auto-usage"
+    const val WIDGET_TICK = "io.github.vishnubalakumar0.codexquota.WIDGET_TICK"
     private val online = Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build()
 
     fun request(context: Context) {
@@ -24,18 +26,31 @@ internal object QuotaRefreshJob {
     }
 
     fun scheduleWidgetAuto(context: Context) {
-        val minutes = PollingSettings(context).widgetIntervalMinutes.toLong()
-        val work = PeriodicWorkRequestBuilder<QuotaRefreshWorker>(minutes, TimeUnit.MINUTES)
-            .setInitialDelay(minutes, TimeUnit.MINUTES)
-            .setConstraints(online)
-            .setInputData(workDataOf(WIDGET_AUTO to true))
-            .build()
-        WorkManager.getInstance(context).enqueueUniquePeriodicWork(WIDGET_AUTO, ExistingPeriodicWorkPolicy.UPDATE, work)
+        val seconds = PollingSettings(context).widgetIntervalSeconds.toLong()
+        val alarm = context.getSystemService(AlarmManager::class.java)
+        val at = System.currentTimeMillis() + seconds * 1_000L
+        val pending = tickIntent(context)
+        try {
+            alarm.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pending)
+        } catch (_: SecurityException) {
+            alarm.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, pending)
+        }
     }
 
     fun cancelWidgetAuto(context: Context) {
-        WorkManager.getInstance(context).cancelUniqueWork(WIDGET_AUTO)
+        context.getSystemService(AlarmManager::class.java).cancel(tickIntent(context))
     }
+
+    fun widgetTick(context: Context) {
+        if (!PollingSettings(context).widgetAutoRefresh) return
+        request(context)
+        scheduleWidgetAuto(context)
+    }
+
+    private fun tickIntent(context: Context) =
+        PendingIntent.getBroadcast(context, 17,
+            Intent(context, CodexQuotaWidgetProvider::class.java).setAction(WIDGET_TICK),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
 }
 
 class QuotaRefreshWorker(context: Context, parameters: WorkerParameters) : Worker(context, parameters) {

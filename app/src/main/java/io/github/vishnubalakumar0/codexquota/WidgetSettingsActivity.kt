@@ -42,8 +42,8 @@ class WidgetSettingsActivity : QuotaActivity() {
         val count = if (widgetId == AppWidgetManager.INVALID_APPWIDGET_ID) null else
             picker((1..5).map { if (it == 1) "1 account" else "Up to $it accounts" }, settings.accountLimit(widgetId) - 1)
         val style = count?.let { picker(WidgetStyle.entries.map { it.title }, settings.style(widgetId).ordinal) }
-        val widgetInterval = picker(PollingSettings.WIDGET_INTERVALS.map { "Every $it minutes" },
-            PollingSettings.WIDGET_INTERVALS.indexOf(settings.widgetIntervalMinutes))
+        val widgetInterval = picker(PollingSettings.WIDGET_INTERVALS.map { "Every $it seconds" },
+            PollingSettings.WIDGET_INTERVALS.indexOf(settings.widgetIntervalSeconds))
         root.addView(card().apply {
             addView(label("Home screen widget", 18, ink, true))
             addView(label("Auto refresh interval", 13))
@@ -65,14 +65,14 @@ class WidgetSettingsActivity : QuotaActivity() {
         })
         root.addView(button("Save settings", true) {
             val previousInterval = settings.intervalSeconds
-            val previousWidgetInterval = settings.widgetIntervalMinutes
+            val previousWidgetInterval = settings.widgetIntervalSeconds
             settings.intervalSeconds = PollingSettings.INTERVALS[intervals.selectedItemPosition]
             settings.refreshOnOpen = onOpen.isChecked
-            settings.widgetIntervalMinutes = PollingSettings.WIDGET_INTERVALS[widgetInterval.selectedItemPosition]
+            settings.widgetIntervalSeconds = PollingSettings.WIDGET_INTERVALS[widgetInterval.selectedItemPosition]
             if (settings.intervalSeconds != previousInterval) {
                 QuotaRuntime.get(this).polling.reschedule(checkNow = true)
             }
-            if (settings.widgetAutoRefresh && settings.widgetIntervalMinutes != previousWidgetInterval) {
+            if (settings.widgetAutoRefresh && settings.widgetIntervalSeconds != previousWidgetInterval) {
                 QuotaRefreshJob.cancelWidgetAuto(this)
                 QuotaRefreshJob.scheduleWidgetAuto(this)
             }

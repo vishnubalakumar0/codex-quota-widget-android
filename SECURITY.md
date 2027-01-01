@@ -15,6 +15,6 @@ The app uses `auth.openai.com` for sign-in and token renewal. Browser sign-in us
 
 Usage is read with an authenticated `GET` to `https://chatgpt.com/backend-api/wham/usage` for each account. This is an unofficial integration. Server behavior can change. The app has no hosted quota proxy, analytics service or inference client.
 
-Successful quota requests are deduplicated for five seconds from request start. Failures back off per account from 30 seconds to six hours, respecting longer server retry delays. Background quota checks are off by default. If you turn on widget Auto, Android schedules quota checks every 5, 10, or 15 minutes with the same endpoint and credentials. Turn it off or remove the last widget to cancel future checks. The system's normal widget redraw only reads cached quota data.
+Successful quota requests are deduplicated for five seconds from request start. Failures back off per account from 30 seconds to six hours, respecting longer server retry delays. Background quota checks are off by default. If you turn on widget Auto, Android requests quota checks every 5, 15, or 30 seconds with the same endpoint and credentials when the OS permits exact alarms. Turn it off or remove the last widget to cancel future checks. The system's normal widget redraw only reads cached quota data.
 
 If you expose a credential, revoke the associated session through your account provider and reconnect. Removing a local account alone does not revoke a server session.

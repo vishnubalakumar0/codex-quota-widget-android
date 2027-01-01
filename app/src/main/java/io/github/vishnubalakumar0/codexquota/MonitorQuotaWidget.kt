@@ -79,12 +79,12 @@ internal object MonitorQuotaWidget {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE))
         val fontScale = context.resources.configuration.fontScale.coerceAtLeast(1f)
         val narrow = width < 264 * fontScale
-        val autoMinutes = PollingSettings(context).widgetIntervalMinutes
-        val autoValue = if (widgetAuto) "${autoMinutes}m" else "off"
+        val autoSeconds = PollingSettings(context).widgetIntervalSeconds
+        val autoValue = if (widgetAuto) "${autoSeconds}s" else "off"
         views.setTextViewText(R.id.monitor_auto, if (narrow) "Auto\n$autoValue" else "Auto · $autoValue")
         views.setTextColor(R.id.monitor_auto, context.getColor(if (widgetAuto) R.color.monitor_mint else R.color.monitor_muted))
         views.setContentDescription(R.id.monitor_auto, if (widgetAuto) "Turn off widget Auto refresh" else
-            "Check now and enable automatic widget refresh about every $autoMinutes minutes")
+            "Check now and enable automatic widget refresh about every $autoSeconds seconds")
         views.setOnClickPendingIntent(R.id.monitor_auto, PendingIntent.getBroadcast(context, 1,
             Intent(context,CodexQuotaWidgetProvider::class.java).setAction(CodexQuotaWidgetProvider.ACTION_AUTO),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE))

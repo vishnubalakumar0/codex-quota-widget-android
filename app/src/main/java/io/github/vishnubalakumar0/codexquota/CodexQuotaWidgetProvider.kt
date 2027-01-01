@@ -23,6 +23,7 @@ class CodexQuotaWidgetProvider : AppWidgetProvider() {
                 }
                 renderAll(context)
             }
+            QuotaRefreshJob.WIDGET_TICK -> QuotaRefreshJob.widgetTick(context)
             ACTION_STYLE -> {
                 val id = intent.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, 0)
                 if (id <= 0) return

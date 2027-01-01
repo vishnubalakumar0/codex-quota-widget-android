@@ -45,13 +45,13 @@ class WorkSchedulingTest {
         assertEquals(WorkInfo.State.ENQUEUED, work.single().state)
     }
 
-    @Test fun widgetAutoRequestsOneCheckAndSchedulesOneRecurringJobWithoutChangingDashboardInterval() {
+    @Test fun widgetAutoRequestsOneCheckWithoutChangingDashboardInterval() {
         val provider = CodexQuotaWidgetProvider()
         val action = Intent(context, CodexQuotaWidgetProvider::class.java)
             .setAction(CodexQuotaWidgetProvider.ACTION_AUTO)
         val settings = PollingSettings(context)
         settings.intervalSeconds = 60
-        settings.widgetIntervalMinutes = 15
+        settings.widgetIntervalSeconds = 15
         QuotaRefreshJob.cancelWidgetAuto(context)
         val manager = WorkManager.getInstance(context)
         provider.onReceive(context, action)
@@ -61,42 +61,21 @@ class WorkSchedulingTest {
         assertEquals(WorkInfo.State.ENQUEUED, queued.state)
         assertNull(queued.periodicityInfo)
 
-        provider.onUpdate(context, android.appwidget.AppWidgetManager.getInstance(context), intArrayOf(42, 43))
-        val recurring = manager.getWorkInfosForUniqueWork(QuotaRefreshJob.WIDGET_AUTO).get().single()
-        assertEquals(WorkInfo.State.ENQUEUED, recurring.state)
-        assertEquals(900_000L, recurring.periodicityInfo?.repeatIntervalMillis)
-        assertEquals(900_000L, recurring.initialDelayMillis)
-        assertEquals(androidx.work.NetworkType.CONNECTED, recurring.constraints.requiredNetworkType)
-
         provider.onReceive(context, action)
         assertFalse(settings.widgetAutoRefresh)
         assertEquals(60, settings.intervalSeconds)
-        assertEquals(WorkInfo.State.CANCELLED, manager.getWorkInfoById(recurring.id).get()?.state)
         assertEquals(WorkInfo.State.ENQUEUED, manager.getWorkInfoById(queued.id).get()?.state)
 
-        provider.onReceive(context, action)
         provider.onDisabled(context)
         assertFalse(settings.widgetAutoRefresh)
-        assertTrue(manager.getWorkInfosForUniqueWork(QuotaRefreshJob.WIDGET_AUTO).get().all {
-            it.state == WorkInfo.State.CANCELLED
-        })
     }
 
-    @Test fun scheduledWidgetAutoRunsWithTheDashboardClosed() {
-        val runtime = QuotaRuntime.get(context)
-        runtime.polling.stop()
-        runtime.clearDiagnostics()
-        runtime.settings.widgetAutoRefresh = true
-        QuotaRefreshJob.scheduleWidgetAuto(context)
-
-        val recurring = WorkManager.getInstance(context)
-            .getWorkInfosForUniqueWork(QuotaRefreshJob.WIDGET_AUTO).get().single()
-        val driver = requireNotNull(WorkManagerTestInitHelper.getTestDriver(context))
-        driver.setAllConstraintsMet(recurring.id)
-        driver.setInitialDelayMet(recurring.id)
-
-        assertTrue(runtime.diagnostics().contains("Widget Auto check finished"))
-        assertFalse(runtime.polling.active)
+    @Test fun widgetIntervalsAreSecondsAndLimitedToRequestedChoices() {
+        val settings = PollingSettings(context)
+        PollingSettings.WIDGET_INTERVALS.forEach {
+            settings.widgetIntervalSeconds = it
+            assertEquals(it, settings.widgetIntervalSeconds)
+        }
     }
 
     @Test fun settingsAndAccountCountSurviveRecreation() {

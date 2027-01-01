@@ -66,7 +66,7 @@ class WidgetTest {
             assertTrue("Expected at least ${gap}dp between buttons", right.left - left.right >= (gap * density).toInt())
         }
         assertTrue(buttons.last().right <= width - (8 * density).toInt())
-        assertEquals("Auto\n15m", widget.findViewById<TextView>(R.id.monitor_auto).text.toString())
+        assertEquals("Auto\n15s", widget.findViewById<TextView>(R.id.monitor_auto).text.toString())
         assertTrue(widget.findViewById<TextView>(R.id.monitor_stamp).text.toString().endsWith("+1"))
         assertFalse("Widget background must not open the dashboard", widget.performClick())
     }
