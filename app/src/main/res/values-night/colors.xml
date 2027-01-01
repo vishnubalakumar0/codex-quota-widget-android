@@ -1,0 +1,11 @@
+<resources>
+    <color name="quota_canvas">#0A0B0E</color>
+    <color name="quota_surface">#191B20</color>
+    <color name="quota_ink">#FAFAF6</color>
+    <color name="quota_muted">#B3B5BE</color>
+    <color name="quota_accent">@color/quota_primary</color>
+    <color name="quota_week">@color/launcher_week</color>
+    <color name="quota_border">#303238</color>
+    <color name="quota_control">#292C32</color>
+    <color name="quota_warning">#FFC48A</color>
+</resources>

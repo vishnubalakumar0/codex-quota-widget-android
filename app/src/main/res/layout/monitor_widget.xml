@@ -1,0 +1,19 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/monitor_root" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:paddingStart="8dp" android:paddingEnd="8dp" android:paddingTop="4dp" android:paddingBottom="4dp" android:background="@drawable/monitor_background">
+    <include layout="@layout/monitor_header" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical"
+        android:paddingHorizontal="6dp" android:layout_marginBottom="2dp">
+        <TextView style="@style/MonitorMeta" android:id="@+id/monitor_stamp" android:layout_width="wrap_content" />
+        <Chronometer style="@style/MonitorMeta" android:id="@+id/monitor_age" android:gravity="end" android:layout_marginStart="4dp"
+            android:layout_width="0dp" android:layout_weight="1"/>
+    </LinearLayout>
+    <TextView style="@style/MonitorMeta" android:id="@+id/monitor_empty" android:text="@string/connect_accounts"
+        android:background="@drawable/monitor_panel" android:layout_marginTop="6dp" android:padding="12dp"
+        android:maxLines="3" android:textSize="13sp" android:visibility="gone" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="vertical">
+        <include layout="@layout/monitor_account_1" />
+        <include layout="@layout/monitor_account_2" />
+        <include layout="@layout/monitor_account_3" />
+        <include layout="@layout/monitor_account_4" />
+        <include layout="@layout/monitor_account_5" />
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,45 @@
+package io.github.vishnubalakumar0.codexquota
+
+import android.view.View
+import android.widget.FrameLayout
+import android.widget.TextView
+import org.junit.Assert.*
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.Robolectric
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35])
+class WidgetTest {
+    private val context = RuntimeEnvironment.getApplication()
+    private val now = 2_000_000_000_000L
+
+    @Test fun refreshAndResizeHideRemovedAccountsInAllSixLayouts() {
+        val parent = FrameLayout(context)
+        val accounts = (1..5).map { account("$it", now) }
+        for (style in WidgetStyle.entries) {
+            val widget = MonitorQuotaWidget.build(context, accounts, 700, now = now, style = style)
+                .apply(context, parent)
+            assertEquals("Workspace 5", widget.findViewById<TextView>(R.id.monitor_name_5).text.toString())
+            MonitorQuotaWidget.build(context, accounts.take(2), 228, width = 210, now = now, style = style)
+                .reapply(context, widget)
+            assertEquals(View.VISIBLE, widget.findViewById<View>(R.id.monitor_account_2).visibility)
+            assertEquals(View.GONE, widget.findViewById<View>(R.id.monitor_account_3).visibility)
+            assertEquals(View.GONE, widget.findViewById<View>(R.id.monitor_account_5).visibility)
+        }
+    }
+
+    @Test fun dashboardStartsWithoutExistingAccounts() {
+        Robolectric.buildActivity(MainActivity::class.java).setup().use { activity ->
+            fun containsText(view: View, text: String): Boolean {
+                if (view is TextView && view.text.toString() == text) return true
+                if (view !is android.view.ViewGroup) return false
+                return (0 until view.childCount).any { containsText(view.getChildAt(it), text) }
+            }
+            assertTrue(containsText(activity.get().window.decorView, "Sign in with ChatGPT"))
+        }
+    }
+}

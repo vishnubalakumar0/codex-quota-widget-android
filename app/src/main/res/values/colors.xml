@@ -1,0 +1,15 @@
+<resources>
+    <color name="launcher_background">#101519</color>
+    <color name="launcher_week">#BAA5FF</color>
+    <color name="quota_canvas">#F2F4EF</color>
+    <color name="quota_surface">#FFFFFF</color>
+    <color name="quota_ink">#101D2C</color>
+    <color name="quota_muted">#526479</color>
+    <color name="quota_accent">#386700</color>
+    <color name="quota_week">#5841BD</color>
+    <color name="quota_border">#D8E2E9</color>
+    <color name="quota_control">#E4EDF1</color>
+    <color name="quota_primary">#C2FA62</color>
+    <color name="quota_on_primary">#09251F</color>
+    <color name="quota_warning">#92450C</color>
+</resources>

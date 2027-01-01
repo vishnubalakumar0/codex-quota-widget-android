@@ -1,0 +1,33 @@
+<resources>
+    <string name="app_name">Codex Quota</string>
+    <string name="widget_description">Check five-hour and weekly Codex limits, reset dates and remaining quota.</string>
+    <string name="connect_accounts">Open Codex Quota to add an account</string>
+    <string name="switch_layout">Change widget design</string>
+    <string name="widget_settings">Choose layout and refresh settings</string>
+    <string name="refreshing_accounts">Checking usage</string>
+    <string name="refresh_widget">Refresh all accounts</string>
+    <string name="refresh_on_open">Refresh on open</string>
+
+    <style name="AppTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/quota_canvas</item>
+        <item name="android:colorAccent">@color/quota_accent</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:navigationBarColor">@color/quota_canvas</item>
+        <item name="android:statusBarColor">@color/quota_canvas</item>
+    </style>
+
+    <style name="MonitorText">
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:ellipsize">end</item>
+    </style>
+    <style name="MonitorStatus" parent="MonitorText">
+        <item name="android:textSize">10sp</item>
+    </style>
+    <style name="MonitorBar" parent="@android:style/Widget.ProgressBar.Horizontal">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:indeterminate">false</item>
+    </style>
+</resources>

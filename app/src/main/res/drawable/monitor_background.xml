@@ -1,0 +1,5 @@
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="@color/monitor_canvas" />
+    <stroke android:width="1dp" android:color="@color/monitor_track" />
+    <corners android:radius="20dp" />
+</shape>

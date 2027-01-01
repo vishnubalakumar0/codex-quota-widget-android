@@ -1,0 +1,10 @@
+<resources>
+    <style name="AppTheme" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowBackground">@color/quota_canvas</item>
+        <item name="android:navigationBarColor">@color/quota_canvas</item>
+        <item name="android:statusBarColor">@color/quota_canvas</item>
+        <item name="android:colorAccent">@color/quota_accent</item>
+    </style>
+</resources>

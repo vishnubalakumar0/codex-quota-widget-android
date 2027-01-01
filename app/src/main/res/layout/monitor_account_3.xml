@@ -1,0 +1,30 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" style="@style/MonitorPanel" android:id="@+id/monitor_account_3">
+    <LinearLayout style="@style/MonitorHeading">
+        <LinearLayout style="@style/MonitorIdentity">
+            <TextView style="@style/MonitorName" android:id="@+id/monitor_name_3" />
+            <TextView style="@style/MonitorMeta" android:id="@+id/monitor_status_3" />
+        </LinearLayout>
+        <ImageView style="@style/MonitorSmallArt" android:id="@+id/monitor_small_3" android:contentDescription="@null"/>
+    </LinearLayout>
+    <LinearLayout style="@style/MonitorArt" android:id="@+id/monitor_dials_3">
+        <ImageView style="@style/MonitorDial" android:id="@+id/monitor_left_3" android:layout_marginEnd="5dp" android:contentDescription="@null"/>
+        <ImageView style="@style/MonitorDial" android:id="@+id/monitor_right_3" android:layout_marginStart="5dp" android:contentDescription="@null"/>
+    </LinearLayout>
+    <LinearLayout android:id="@+id/monitor_windows_3" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:baselineAligned="false">
+        <LinearLayout style="@style/MonitorPrimaryColumn">
+            <TextView style="@style/MonitorMetric" android:id="@+id/monitor_primary_3" />
+            <ProgressBar style="@style/MonitorGauge" android:id="@+id/monitor_primary_bar_3" />
+            <Chronometer style="@style/MonitorTimer" android:id="@+id/monitor_primary_clock_3" />
+        </LinearLayout>
+        <LinearLayout style="@style/MonitorWeeklyColumn">
+            <TextView style="@style/MonitorMetric" android:id="@+id/monitor_weekly_3" android:textColor="@color/monitor_blue" />
+            <ProgressBar style="@style/MonitorGauge" android:id="@+id/monitor_weekly_bar_3" android:progressTint="@color/monitor_blue" />
+            <Chronometer style="@style/MonitorTimer" android:id="@+id/monitor_weekly_clock_3" />
+        </LinearLayout>
+    </LinearLayout>
+    <LinearLayout android:id="@+id/monitor_monthly_row_3" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:visibility="gone">
+        <TextView style="@style/MonitorMetric" android:id="@+id/monitor_monthly_3" android:textColor="@color/monitor_ink" />
+        <ProgressBar style="@style/MonitorGauge" android:id="@+id/monitor_monthly_bar_3" android:progressTint="@color/monitor_ink" />
+        <Chronometer style="@style/MonitorTimer" android:id="@+id/monitor_monthly_clock_3" />
+    </LinearLayout>
+</LinearLayout>

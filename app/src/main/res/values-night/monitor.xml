@@ -1,0 +1,16 @@
+<resources>
+    <color name="aurora_start">#0E3038</color>
+    <color name="aurora_end">#321F40</color>
+    <color name="aurora_mint">#7DFFD3</color>
+    <color name="aurora_sky">#63C9FF</color>
+    <color name="aurora_violet">#BC9DFF</color>
+    <color name="aurora_rose">#FF98D0</color>
+    <color name="monitor_canvas">@color/quota_canvas</color>
+    <color name="monitor_panel">@color/quota_surface</color>
+    <color name="monitor_track">#393C44</color>
+    <color name="monitor_ink">#F2F7FF</color>
+    <color name="monitor_muted">#AEBFD5</color>
+    <color name="monitor_mint">@color/quota_accent</color>
+    <color name="monitor_blue">@color/quota_week</color>
+    <color name="monitor_warning">#FFC283</color>
+</resources>
