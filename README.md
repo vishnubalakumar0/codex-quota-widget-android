@@ -1,6 +1,6 @@
 <p align="center"><img src="docs/images/logo.svg" width="96" alt="Codex Usage Tracker app logo"></p>
 <h1 align="center">Codex Usage Tracker for Android</h1>
-<p align="center">See your Codex allowance, reset times, and phone RAM and storage from your home screen.</p>
+<p align="center">Check your OpenAI Codex rate limits from an Android home-screen widget. See how much of your 5-hour and weekly quota is left and when it resets.</p>
 <p align="center">
   <a href="https://github.com/vishnubalakumar0/codex-usage-tracker-android/releases/latest">Download APK</a> ·
   <a href="#build-and-run">Build from source</a> ·
@@ -11,8 +11,8 @@
   <a href="https://github.com/vishnubalakumar0/codex-usage-tracker-android/actions/workflows/android.yml"><img src="https://github.com/vishnubalakumar0/codex-usage-tracker-android/actions/workflows/android.yml/badge.svg" alt="Android build checks"></a>
 </p>
 
-<p align="center"><img src="docs/images/device-usage.png" width="380" alt="Dark Aurora widget showing RAM at 62%, internal storage at 48%, and quota and reset times for two sample accounts"></p>
-<p align="center"><em>Aurora with two sample accounts. RAM and internal storage are in the widget header.</em></p>
+<p align="center"><img src="docs/images/gauges.png" width="380" alt="Android Codex quota widget with gauge meters, remaining 5-hour and weekly percentages, and reset countdowns for two sample accounts"></p>
+<p align="center"><em>Gauges shows the remaining quota and reset countdown for each account at a glance.</em></p>
 
 ## What it tracks
 
@@ -52,9 +52,9 @@ The app stores credentials and quota snapshots using Android Keystore encryption
 
 ## Layout previews
 
-| Gauges | Liquid | Compact bars |
+| Aurora | Liquid | Compact bars |
 | :---: | :---: | :---: |
-| ![Gauges with two sample accounts](docs/images/gauges.png) | ![Liquid with two sample accounts](docs/images/liquid.png) | ![Compact bars with two sample accounts](docs/images/bars.png) |
+| ![Aurora showing quotas, phone RAM, and internal storage](docs/images/device-usage.png) | ![Liquid with two sample accounts](docs/images/liquid.png) | ![Compact bars with two sample accounts](docs/images/bars.png) |
 
 [See all six layouts and resizing examples](docs/guide.md#layouts). All screenshots use sample data.
 
