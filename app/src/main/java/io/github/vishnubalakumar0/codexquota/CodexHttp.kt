@@ -5,6 +5,7 @@ import java.net.URLEncoder
 import java.time.ZonedDateTime
 import java.time.format.DateTimeFormatter
 import java.net.HttpURLConnection
+import java.net.InetAddress
 import org.json.JSONObject
 
 internal object CodexHttp {
@@ -41,10 +42,25 @@ internal object CodexHttp {
     }
 
     private fun open(endpoint: String) = (URL(endpoint).openConnection() as HttpURLConnection).apply {
+        resolveHost(URL(endpoint).host)
         connectTimeout = 12_000
         readTimeout = 18_000
         instanceFollowRedirects = false
         setRequestProperty("User-Agent", "codex-quota-widget/1.0")
+    }
+
+    private fun resolveHost(host: String) {
+        var failure: Exception? = null
+        repeat(5) { attempt ->
+            try {
+                InetAddress.getAllByName(host)
+                return
+            } catch (error: Exception) {
+                failure = error
+                if (attempt < 4) Thread.sleep(1_000L)
+            }
+        }
+        throw failure ?: java.net.UnknownHostException(host)
     }
 
     private fun execute(request: HttpURLConnection, payload: ByteArray? = null): JSONObject = try {
