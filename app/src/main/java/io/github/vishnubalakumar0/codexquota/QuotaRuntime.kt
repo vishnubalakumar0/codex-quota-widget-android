@@ -27,10 +27,12 @@ internal class QuotaRuntime private constructor(private val app: Context) {
     private val repository = QuotaRepository(store, notifyChange = ::redraw)
     private val history = app.getSharedPreferences("diagnostics", Context.MODE_PRIVATE)
 
-    fun toggleAuto() {
+    fun toggleAuto(): Boolean {
         settings.toggleAuto()
+        val enabled = settings.intervalSeconds > 0
         polling.reschedule(checkNow = true)
         redraw()
+        return enabled
     }
 
     fun redraw() {

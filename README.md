@@ -44,7 +44,7 @@ Use only devices you control. Treat both links as private, and don't post them i
 
 ## How refresh works
 
-Use **Turn on auto refresh** on the dashboard to check immediately and continue at the selected interval while that screen stays visible. Choose **5, 10, 30, 60 or 300 seconds** in Settings. The widget's **Auto** button controls the same setting. **Refresh on open** is independent; set the interval to **Manual** and turn it off if you only want checks when you tap **Refresh** or **↻**.
+Use **Turn on auto refresh** on the dashboard to check immediately and continue at the selected interval while that screen stays visible. Choose **5, 10, 30, 60 or 300 seconds** in Settings. Turning on **App auto** from the widget also requests one check at once, even if the app is closed. Repeated checks run while the dashboard is open. **Refresh on open** is independent; select **Manual** and turn it off for manual-only checks.
 
 When the dashboard closes, scheduled quota checks stop. The widget keeps the last successful balances and updates RAM and storage locally. Reset countdowns can tick without network access. Per-account retry delays still apply; if a quota looks stuck, check the dashboard for the last successful refresh or a sign-in message.
 

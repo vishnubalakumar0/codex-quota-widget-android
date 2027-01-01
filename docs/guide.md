@@ -52,6 +52,6 @@ The widget header shows approximate device RAM in use and the percentage of inte
 
 Open **Settings → Refresh**. For strictly manual checks, select **Manual**, turn off **Refresh on open**, and save. Tap **Refresh** in the app or **↻** on the widget when you want an update.
 
-**Turn on auto refresh** starts a check from the dashboard and restores your last interval, initially 30 seconds. The widget's **Auto** button changes the same setting. If you enable it from the home screen while the dashboard is closed, automatic quota checks wait for the dashboard to open. The available intervals are 5, 10, 30, 60 and 300 seconds. Leaving the main screen stops periodic checks. An in-flight request can finish, and Android may defer a one-time manual request until connected.
+**Turn on auto refresh** starts a check from the dashboard and restores your last interval, initially 30 seconds. Turning on **App auto** (shown as **Auto** in narrow widgets) also requests one check, even when the app is closed. Repeated checks require the dashboard to stay open. The available intervals are 5, 10, 30, 60 and 300 seconds. An in-flight request can finish after you leave the app. Android may defer a one-time widget request until connected.
 
 If data looks stuck, check connectivity and the last-success time, then open **? → Diagnostics**. Never post unredacted account details, browser links or codes in an issue.

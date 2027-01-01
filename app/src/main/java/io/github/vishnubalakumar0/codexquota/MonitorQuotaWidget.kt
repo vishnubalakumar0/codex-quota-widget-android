@@ -84,9 +84,10 @@ internal object MonitorQuotaWidget {
         val fontScale = context.resources.configuration.fontScale.coerceAtLeast(1f)
         val narrow = width < 264 * fontScale
         val autoValue = if (interval == 0) "off" else "${interval}s"
-        views.setTextViewText(R.id.monitor_auto, if (narrow) "Auto\n$autoValue" else "Auto · $autoValue")
+        views.setTextViewText(R.id.monitor_auto, if (narrow) "Auto\n$autoValue" else "App auto · $autoValue")
         views.setTextColor(R.id.monitor_auto,context.getColor(if (interval == 0) R.color.monitor_muted else R.color.monitor_mint))
-        views.setContentDescription(R.id.monitor_auto, if (interval == 0) "Enable in-app auto refresh" else "Disable in-app auto refresh")
+        views.setContentDescription(R.id.monitor_auto, if (interval == 0)
+            "Check now and enable automatic refresh while the app is open" else "Disable in-app auto refresh")
         views.setOnClickPendingIntent(R.id.monitor_auto, PendingIntent.getBroadcast(context, 1,
             Intent(context,CodexQuotaWidgetProvider::class.java).setAction(CodexQuotaWidgetProvider.ACTION_AUTO),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE))

@@ -5,12 +5,19 @@ import android.appwidget.AppWidgetProvider
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.widget.Toast
 
 class CodexQuotaWidgetProvider : AppWidgetProvider() {
     override fun onReceive(context: Context, intent: Intent) {
         when (intent.action) {
             ACTION_REFRESH -> QuotaRefreshJob.request(context)
-            ACTION_AUTO -> QuotaRuntime.get(context).toggleAuto()
+            ACTION_AUTO -> {
+                val runtime = QuotaRuntime.get(context)
+                if (runtime.toggleAuto() && !runtime.polling.active) {
+                    QuotaRefreshJob.request(context)
+                    Toast.makeText(context, R.string.widget_auto_enabled, Toast.LENGTH_LONG).show()
+                }
+            }
             ACTION_DEVICE_STATS -> renderAll(context)
             ACTION_STYLE -> {
                 val id = intent.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, 0)

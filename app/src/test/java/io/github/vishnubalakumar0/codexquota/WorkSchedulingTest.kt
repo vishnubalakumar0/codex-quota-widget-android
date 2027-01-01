@@ -55,6 +55,26 @@ class WorkSchedulingTest {
         assertTrue(manager.getWorkInfosForUniqueWork(QuotaRefreshJob.MANUAL).get().isEmpty())
     }
 
+    @Test fun enablingAutoFromHomeScreenRequestsOneRefreshWithoutStartingPeriodicWork() {
+        val provider = CodexQuotaWidgetProvider()
+        val action = Intent(context, CodexQuotaWidgetProvider::class.java)
+            .setAction(CodexQuotaWidgetProvider.ACTION_AUTO)
+        val runtime = QuotaRuntime.get(context)
+        runtime.polling.stop()
+        runtime.settings.intervalSeconds = 60
+        val manager = WorkManager.getInstance(context)
+        provider.onReceive(context, action)
+        assertEquals(0, runtime.settings.intervalSeconds)
+        assertTrue(manager.getWorkInfosForUniqueWork(QuotaRefreshJob.MANUAL).get().isEmpty())
+
+        provider.onReceive(context, action)
+        assertEquals(60, runtime.settings.intervalSeconds)
+        assertFalse(runtime.polling.active)
+        val queued = manager.getWorkInfosForUniqueWork(QuotaRefreshJob.MANUAL).get().single()
+        assertEquals(WorkInfo.State.ENQUEUED, queued.state)
+        assertNull(queued.periodicityInfo)
+    }
+
     @Test fun settingsAndAccountCountSurviveRecreation() {
         PollingSettings(context).apply {
             intervalSeconds = 10
