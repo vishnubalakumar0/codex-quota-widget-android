@@ -1,6 +1,7 @@
 package io.github.vishnubalakumar0.codexquota
 
 import java.io.Closeable
+import java.io.IOException
 import java.net.BindException
 import java.net.InetAddress
 import java.net.ServerSocket
@@ -65,7 +66,7 @@ internal class BrowserLogin(
                 server.accept()
             } catch (e: SocketException) {
                 val pasted = synchronized(this) { submittedCode } ?: throw e
-                return exchange(pasted, uri, verifier)
+            return exchangeWithRetry(pasted, uri, verifier)
             }
             val code = socket.use {
                 val params = runCatching { readCallback(socket, deadline) }.getOrNull()
@@ -89,8 +90,21 @@ internal class BrowserLogin(
                     code
                 }
             }
-            return exchange(accepted, uri, verifier)
+            return exchangeWithRetry(accepted, uri, verifier)
         }
+    }
+
+    private fun exchangeWithRetry(code: String, redirect: String, verifier: String): CodexAuth.AuthState {
+        var last: IOException? = null
+        repeat(3) { attempt ->
+            try {
+                return exchange(code, redirect, verifier)
+            } catch (error: IOException) {
+                last = error
+                if (attempt < 2) Thread.sleep(1_000L)
+            }
+        }
+        throw last ?: IOException("Token exchange failed")
     }
 
     private fun readCallback(socket: Socket, deadline: Long): Map<String, String>? {
