@@ -24,6 +24,13 @@ internal class PollingSettings(context: Context) {
         get() = prefs.getBoolean("widget_auto_refresh", false)
         set(value) { check(prefs.edit().putBoolean("widget_auto_refresh", value).commit()) }
 
+    var widgetIntervalMinutes: Int
+        get() = prefs.getInt("widget_interval_minutes", 15).takeIf { it in WIDGET_INTERVALS } ?: 15
+        set(value) {
+            require(value in WIDGET_INTERVALS)
+            check(prefs.edit().putInt("widget_interval_minutes", value).commit())
+        }
+
     fun accountLimit(widgetId: Int): Int = prefs.getInt("accounts_$widgetId", 5).coerceIn(1, 5)
     fun setAccountLimit(widgetId: Int, count: Int) {
         require(count in 1..5)
@@ -40,5 +47,8 @@ internal class PollingSettings(context: Context) {
         prefs.edit().remove("accounts_$widgetId").remove("style_$widgetId").apply()
     }
 
-    companion object { val INTERVALS = listOf(0, 5, 10, 30, 60, 300) }
+    companion object {
+        val INTERVALS = listOf(0, 5, 10, 30, 60, 300)
+        val WIDGET_INTERVALS = listOf(5, 10, 15)
+    }
 }

@@ -1,13 +1,13 @@
 <resources>
     <string name="app_name">Codex Usage Tracker</string>
-    <string name="widget_description">See Codex quotas, reset times, phone RAM and internal storage.</string>
+    <string name="widget_description">See Codex quotas and reset times.</string>
     <string name="connect_accounts">Open Codex Usage Tracker to add an account</string>
     <string name="switch_layout">Change widget design</string>
     <string name="widget_settings">Choose layout and refresh settings</string>
     <string name="refreshing_accounts">Checking usage</string>
     <string name="refresh_widget">Refresh all accounts</string>
     <string name="refresh_on_open">Refresh on open</string>
-    <string name="widget_auto_enabled">Refresh requested. Widget Auto checks about every 15 minutes.</string>
+    <string name="widget_auto_enabled">Refresh requested. Widget Auto is enabled.</string>
 
     <style name="AppTheme" parent="@android:style/Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">@color/quota_canvas</item>

@@ -44,7 +44,7 @@ Use only devices you control. Treat both links as private, and don't post them i
 
 ## How refresh works
 
-Tap **Auto** on the home-screen widget to request a quota check now and enable recurring checks even when the app is closed. The widget shows **Auto · 15m** when enabled. Android schedules these checks about every 15 minutes and may delay them when offline or saving battery. Widget Auto is off by default and turns off when you remove the last widget.
+Tap **Auto** on the home-screen widget to request a quota check now and enable recurring checks even when the app is closed. Choose **5, 10, or 15 minutes** in widget settings. Android may delay checks when offline or saving battery. Widget Auto is off by default and turns off when you remove the last widget.
 
 The dashboard has separate **5, 10, 30, 60 and 300 second** intervals that run only while it is open. For manual-only checks, turn widget Auto off, choose **Manual** in Settings, and turn off **Refresh on open**. The widget keeps the last successful balances and updates RAM and storage locally. Reset countdowns can tick without network access. Per-account retry delays still apply; if a quota looks stuck, check the dashboard for the last successful refresh or a sign-in message.
 

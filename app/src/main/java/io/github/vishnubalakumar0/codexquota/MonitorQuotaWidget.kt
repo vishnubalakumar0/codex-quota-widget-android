@@ -54,15 +54,13 @@ internal object MonitorQuotaWidget {
         val state = runCatching { QuotaRuntime.get(context).store.read() }
         val ids = manager.getAppWidgetIds(ComponentName(context, CodexQuotaWidgetProvider::class.java))
         if (ids.isEmpty()) return
-        val device = DeviceUsage.read(context)
         ids.forEach { id ->
             val options = manager.getAppWidgetOptions(id)
             val height = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 164)
             manager.updateAppWidget(id, build(context, state.getOrNull()?.accounts.orEmpty(), height,
                 storageError = state.isFailure, accountLimit = PollingSettings(context).accountLimit(id),
                 widgetId = id, refreshing = refreshing,
-                width = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 315),
-                device = device))
+                width = options.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 315)))
         }
     }
 
@@ -70,8 +68,7 @@ internal object MonitorQuotaWidget {
         now: Long = System.currentTimeMillis(), storageError: Boolean = false,
         accountLimit: Int = 5, widgetId: Int = AppWidgetManager.INVALID_APPWIDGET_ID,
         refreshing: Boolean = false, width: Int = 315,
-        style: WidgetStyle = PollingSettings(context).style(widgetId),
-        device: DeviceUsage = DeviceUsage.read(context)): RemoteViews {
+        style: WidgetStyle = PollingSettings(context).style(widgetId)): RemoteViews {
         val views = RemoteViews(context.packageName, R.layout.monitor_widget)
         val aurora = style == WidgetStyle.AURORA
         val widgetAuto = PollingSettings(context).widgetAutoRefresh
@@ -82,11 +79,12 @@ internal object MonitorQuotaWidget {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE))
         val fontScale = context.resources.configuration.fontScale.coerceAtLeast(1f)
         val narrow = width < 264 * fontScale
-        val autoValue = if (widgetAuto) "${QuotaRefreshJob.WIDGET_INTERVAL_MINUTES}m" else "off"
+        val autoMinutes = PollingSettings(context).widgetIntervalMinutes
+        val autoValue = if (widgetAuto) "${autoMinutes}m" else "off"
         views.setTextViewText(R.id.monitor_auto, if (narrow) "Auto\n$autoValue" else "Auto · $autoValue")
         views.setTextColor(R.id.monitor_auto, context.getColor(if (widgetAuto) R.color.monitor_mint else R.color.monitor_muted))
         views.setContentDescription(R.id.monitor_auto, if (widgetAuto) "Turn off widget Auto refresh" else
-            "Check now and enable automatic widget refresh about every ${QuotaRefreshJob.WIDGET_INTERVAL_MINUTES} minutes")
+            "Check now and enable automatic widget refresh about every $autoMinutes minutes")
         views.setOnClickPendingIntent(R.id.monitor_auto, PendingIntent.getBroadcast(context, 1,
             Intent(context,CodexQuotaWidgetProvider::class.java).setAction(CodexQuotaWidgetProvider.ACTION_AUTO),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE))
@@ -140,18 +138,6 @@ internal object MonitorQuotaWidget {
         views.setTextViewText(R.id.monitor_stamp, syncText)
         val moreAccounts = if (tinyTitle && extra > 0) ". Additional accounts: $extra" else ""
         views.setContentDescription(R.id.monitor_stamp, "Last successful quota refresh: $stamp$moreAccounts")
-        val ram = device.ramUsed?.let { "$it%" } ?: "—"
-        val storage = device.storageUsed?.let { "$it%" } ?: "—"
-        val storageLabel = if (compactStats) "Disk" else "Storage"
-        views.setTextViewText(R.id.monitor_device_usage, "RAM $ram · $storageLabel $storage")
-        views.setTextViewTextSize(R.id.monitor_device_usage, TypedValue.COMPLEX_UNIT_SP, if (compactStats) 9f else 10f)
-        val ramDescription = device.ramUsed?.let { "$it percent used" } ?: "unavailable"
-        val storageDescription = device.storageUsed?.let { "$it percent used" } ?: "unavailable"
-        views.setContentDescription(R.id.monitor_device_usage,
-            "Phone RAM: $ramDescription. Internal storage: $storageDescription. Tap to update device readings.")
-        views.setOnClickPendingIntent(R.id.monitor_device_usage, PendingIntent.getBroadcast(context, 0,
-            Intent(context, CodexQuotaWidgetProvider::class.java).setAction(CodexQuotaWidgetProvider.ACTION_DEVICE_STATS),
-            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE))
         views.setViewVisibility(R.id.monitor_empty, if (accounts.isEmpty() || storageError) View.VISIBLE else View.GONE)
         views.setTextViewText(R.id.monitor_empty, if (storageError) "Storage unavailable · open app"
             else context.getString(R.string.connect_accounts))
@@ -278,7 +264,7 @@ internal object MonitorQuotaWidget {
     }
 
     private fun timestamp(at: Long): String =
-        SimpleDateFormat("d/M h:mma", Locale.US).format(Date(at))
+        SimpleDateFormat("d MMM, h:mm a", Locale.US).format(Date(at))
     private fun timeOnly(at: Long): String =
         SimpleDateFormat("h:mm a", Locale.US).format(Date(at))
 }

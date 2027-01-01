@@ -16,7 +16,6 @@ import java.util.concurrent.TimeUnit
 internal object QuotaRefreshJob {
     const val MANUAL = "user-requested-usage"
     const val WIDGET_AUTO = "widget-auto-usage"
-    const val WIDGET_INTERVAL_MINUTES = 15L
     private val online = Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build()
 
     fun request(context: Context) {
@@ -25,12 +24,13 @@ internal object QuotaRefreshJob {
     }
 
     fun scheduleWidgetAuto(context: Context) {
-        val work = PeriodicWorkRequestBuilder<QuotaRefreshWorker>(WIDGET_INTERVAL_MINUTES, TimeUnit.MINUTES)
-            .setInitialDelay(WIDGET_INTERVAL_MINUTES, TimeUnit.MINUTES)
+        val minutes = PollingSettings(context).widgetIntervalMinutes.toLong()
+        val work = PeriodicWorkRequestBuilder<QuotaRefreshWorker>(minutes, TimeUnit.MINUTES)
+            .setInitialDelay(minutes, TimeUnit.MINUTES)
             .setConstraints(online)
             .setInputData(workDataOf(WIDGET_AUTO to true))
             .build()
-        WorkManager.getInstance(context).enqueueUniquePeriodicWork(WIDGET_AUTO, ExistingPeriodicWorkPolicy.KEEP, work)
+        WorkManager.getInstance(context).enqueueUniquePeriodicWork(WIDGET_AUTO, ExistingPeriodicWorkPolicy.UPDATE, work)
     }
 
     fun cancelWidgetAuto(context: Context) {

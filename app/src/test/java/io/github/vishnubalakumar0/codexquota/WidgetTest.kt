@@ -43,18 +43,6 @@ class WidgetTest {
         }
     }
 
-    @Test fun widgetShowsPhoneStatsWithoutAnAccountAndKeepsACompactLabel() {
-        val parent = FrameLayout(context)
-        val device = DeviceUsage(DeviceUsage.usedPercent(8_000, 2_000), DeviceUsage.usedPercent(256_000, 64_000))
-        val views = MonitorQuotaWidget.build(context, emptyList(), 164, width = 180, device = device)
-            .apply(context, parent)
-        val stats = views.findViewById<TextView>(R.id.monitor_device_usage)
-        assertEquals("RAM 75% · Disk 75%", stats.text.toString())
-        assertTrue(stats.contentDescription.contains("Internal storage: 75 percent used"))
-        assertNull(DeviceUsage.usedPercent(0, 0))
-        assertEquals(0, DeviceUsage.usedPercent(100, 120))
-    }
-
     @Test fun narrowHeaderLeavesNonClickableGapsBetweenControls() {
         val density = context.resources.displayMetrics.density
         val width = (180 * density).toInt()

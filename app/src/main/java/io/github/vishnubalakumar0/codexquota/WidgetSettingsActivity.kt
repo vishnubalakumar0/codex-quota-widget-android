@@ -42,8 +42,12 @@ class WidgetSettingsActivity : QuotaActivity() {
         val count = if (widgetId == AppWidgetManager.INVALID_APPWIDGET_ID) null else
             picker((1..5).map { if (it == 1) "1 account" else "Up to $it accounts" }, settings.accountLimit(widgetId) - 1)
         val style = count?.let { picker(WidgetStyle.entries.map { it.title }, settings.style(widgetId).ordinal) }
+        val widgetInterval = picker(PollingSettings.WIDGET_INTERVALS.map { "Every $it minutes" },
+            PollingSettings.WIDGET_INTERVALS.indexOf(settings.widgetIntervalMinutes))
         root.addView(card().apply {
             addView(label("Home screen widget", 18, ink, true))
+            addView(label("Auto refresh interval", 13))
+            addView(widgetInterval)
             if (style != null) {
                 addView(label("Layout", 13))
                 addView(style)
@@ -53,7 +57,7 @@ class WidgetSettingsActivity : QuotaActivity() {
                 addView(label("Accounts in app order", 13))
                 addView(count)
             }
-            addView(label("Tap Auto on the widget for background checks about every 15 minutes. This is off by default. Resize vertically for more accounts.", 13))
+            addView(label("Tap Auto on the widget to refresh in the background. This is off by default. Resize vertically for more accounts.", 13))
             addView(label("A negative timer means the reset is overdue. Refresh to check the new balance.", 13))
         })
         root.addView(label("It’s unclear whether checking usage starts the five-hour window. For manual tests, choose Manual, turn off refresh on open, and turn off widget Auto.", 13).apply {
@@ -61,10 +65,16 @@ class WidgetSettingsActivity : QuotaActivity() {
         })
         root.addView(button("Save settings", true) {
             val previousInterval = settings.intervalSeconds
+            val previousWidgetInterval = settings.widgetIntervalMinutes
             settings.intervalSeconds = PollingSettings.INTERVALS[intervals.selectedItemPosition]
             settings.refreshOnOpen = onOpen.isChecked
+            settings.widgetIntervalMinutes = PollingSettings.WIDGET_INTERVALS[widgetInterval.selectedItemPosition]
             if (settings.intervalSeconds != previousInterval) {
                 QuotaRuntime.get(this).polling.reschedule(checkNow = true)
+            }
+            if (settings.widgetAutoRefresh && settings.widgetIntervalMinutes != previousWidgetInterval) {
+                QuotaRefreshJob.cancelWidgetAuto(this)
+                QuotaRefreshJob.scheduleWidgetAuto(this)
             }
             if (count != null) settings.setAccountLimit(widgetId, count.selectedItemPosition + 1)
             if (style != null) settings.setStyle(widgetId, WidgetStyle.entries[style.selectedItemPosition])

@@ -23,7 +23,6 @@ class CodexQuotaWidgetProvider : AppWidgetProvider() {
                 }
                 renderAll(context)
             }
-            ACTION_DEVICE_STATS -> renderAll(context)
             ACTION_STYLE -> {
                 val id = intent.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, 0)
                 if (id <= 0) return
@@ -60,7 +59,6 @@ class CodexQuotaWidgetProvider : AppWidgetProvider() {
         const val ACTION_STYLE = "quota.change.layout"
         const val ACTION_AUTO = "quota.toggle.widget-auto"
         const val ACTION_REFRESH = "quota.check.now"
-        const val ACTION_DEVICE_STATS = "quota.sample.device"
         fun renderAll(context: Context) {
             MonitorQuotaWidget.renderAll(context, QuotaRuntime.get(context).refreshing)
         }

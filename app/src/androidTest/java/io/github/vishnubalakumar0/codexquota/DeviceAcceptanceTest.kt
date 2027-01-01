@@ -44,14 +44,10 @@ class DeviceAcceptanceTest {
             if (Build.VERSION.SDK_INT >= 33) assertNotNull(icon.monochrome)
             val parent = FrameLayout(context)
             for (style in WidgetStyle.entries) {
-                val widget = MonitorQuotaWidget.build(context, samples, 700, now = now, style = style,
-                    device = DeviceUsage(62, 48))
+                val widget = MonitorQuotaWidget.build(context, samples, 700, now = now, style = style)
                     .apply(context, parent) as ViewGroup
                 assertEquals("Workspace 1", widget.findViewById<TextView>(R.id.monitor_name_1).text.toString())
                 assertEquals("Workspace 5", widget.findViewById<TextView>(R.id.monitor_name_5).text.toString())
-                val stats = widget.findViewById<TextView>(R.id.monitor_device_usage)
-                assertTrue(stats.text.contains("RAM 62%"))
-                assertTrue(stats.text.contains("48%"))
             }
         }
     }
